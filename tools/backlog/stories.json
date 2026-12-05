@@ -1,0 +1,2905 @@
+{
+  "labels": [
+    {
+      "name": "type:story",
+      "color": "0E8A16",
+      "description": "User story"
+    },
+    {
+      "name": "epic:A-foundation",
+      "color": "1D76DB",
+      "description": "Epic A: Foundation"
+    },
+    {
+      "name": "epic:B-core-tasks",
+      "color": "5319E7",
+      "description": "Epic B: Core tasks"
+    },
+    {
+      "name": "epic:C-auth-workspaces",
+      "color": "B60205",
+      "description": "Epic C: Authentication & workspaces"
+    },
+    {
+      "name": "epic:D-board",
+      "color": "FBCA04",
+      "description": "Epic D: Board"
+    },
+    {
+      "name": "epic:E-organisation",
+      "color": "0E8A16",
+      "description": "Epic E: Organisation"
+    },
+    {
+      "name": "epic:F-collaboration",
+      "color": "D93F0B",
+      "description": "Epic F: Collaboration"
+    },
+    {
+      "name": "epic:G-notifications",
+      "color": "006B75",
+      "description": "Epic G: Notifications & integrations"
+    },
+    {
+      "name": "epic:H-polish-quality",
+      "color": "C5DEF5",
+      "description": "Epic H: Polish, quality & community"
+    },
+    {
+      "name": "epic:I-decisions",
+      "color": "BFDADC",
+      "description": "Epic I: Decisions in practice"
+    },
+    {
+      "name": "area:backend",
+      "color": "EDEDED",
+      "description": "Area: backend"
+    },
+    {
+      "name": "area:frontend",
+      "color": "EDEDED",
+      "description": "Area: frontend"
+    },
+    {
+      "name": "area:devops",
+      "color": "EDEDED",
+      "description": "Area: devops"
+    },
+    {
+      "name": "area:docs",
+      "color": "EDEDED",
+      "description": "Area: docs"
+    },
+    {
+      "name": "area:security",
+      "color": "EDEDED",
+      "description": "Area: security"
+    },
+    {
+      "name": "area:testing",
+      "color": "EDEDED",
+      "description": "Area: testing"
+    },
+    {
+      "name": "area:ux",
+      "color": "EDEDED",
+      "description": "Area: ux"
+    },
+    {
+      "name": "area:database",
+      "color": "EDEDED",
+      "description": "Area: database"
+    },
+    {
+      "name": "good first issue",
+      "color": "7057FF",
+      "description": "Good for newcomers"
+    }
+  ],
+  "milestones": [
+    {
+      "title": "M0 Foundation",
+      "description": "Taskwright M0"
+    },
+    {
+      "title": "M1 Core tasks (MVP)",
+      "description": "Taskwright M1"
+    },
+    {
+      "title": "M2 Auth & workspaces",
+      "description": "Taskwright M2"
+    },
+    {
+      "title": "M3 Board",
+      "description": "Taskwright M3"
+    },
+    {
+      "title": "M4 Organisation",
+      "description": "Taskwright M4"
+    },
+    {
+      "title": "M5 Collaboration",
+      "description": "Taskwright M5"
+    },
+    {
+      "title": "M6 Notifications & integrations",
+      "description": "Taskwright M6"
+    },
+    {
+      "title": "M7 Polish & quality",
+      "description": "Taskwright M7"
+    },
+    {
+      "title": "M8 Community & 1.0",
+      "description": "Taskwright M8"
+    }
+  ],
+  "stories": [
+    {
+      "id": 1,
+      "epic": "A",
+      "milestone": "M0 Foundation",
+      "title": "Create the repository with README, license and code of conduct",
+      "story": "As a maintainer, I can create the repo with README, license and code of conduct.",
+      "value": "A public repo with clear legal and community basics lets contributors and adopters trust the project from day one.",
+      "acceptanceCriteria": [
+        "The repo contains LICENSE (MIT), README.md, CODE_OF_CONDUCT.md, SECURITY.md and a CONTRIBUTING.md stub",
+        "The README explains what Taskwright is, the tech stack and how to get started",
+        "The default branch is main with branch protection (PR required, CI must pass)"
+      ],
+      "technicalNotes": "Folder layout follows section 2 of the architecture doc. Use the Contributor Covenant. Enable GitHub private vulnerability reporting for SECURITY.md. See ADR 0002 and 0003.",
+      "dependsOn": [],
+      "labels": [
+        "type:story",
+        "epic:A-foundation",
+        "area:docs",
+        "good first issue"
+      ]
+    },
+    {
+      "id": 2,
+      "epic": "A",
+      "milestone": "M0 Foundation",
+      "title": "Create the .NET solution with Domain, Application, Infrastructure and Api projects",
+      "story": "As a maintainer, I have a .NET solution with Domain, Application, Infrastructure and Api projects.",
+      "value": "A correctly layered skeleton prevents architectural drift before the first feature is written.",
+      "acceptanceCriteria": [
+        "Taskwright.sln builds with Taskwright.Domain, .Application, .Infrastructure and .Api",
+        "Project references follow the dependency rule (Domain references nothing, Application references Domain, Infrastructure references Application and Domain, Api references Application and Infrastructure)",
+        "Each layer has folders per bounded context (Identity, Workspaces, Planning, SharedKernel in Domain)"
+      ],
+      "technicalNotes": "Target the current .NET LTS. Namespaces start with Taskwright. See ADR 0004 and 0005.",
+      "dependsOn": [],
+      "labels": [
+        "type:story",
+        "epic:A-foundation",
+        "area:backend"
+      ]
+    },
+    {
+      "id": 3,
+      "epic": "A",
+      "milestone": "M0 Foundation",
+      "title": "Add central package management and shared build props",
+      "story": "As a maintainer, I have central package management and shared build props.",
+      "value": "One place for package versions and compiler settings keeps the solution consistent and makes dependency updates simple.",
+      "acceptanceCriteria": [
+        "Directory.Packages.props defines all NuGet versions and no csproj contains a Version attribute",
+        "Directory.Build.props enables nullable reference types, implicit usings and warnings as errors",
+        "The solution restores and builds cleanly"
+      ],
+      "technicalNotes": "Enable ManagePackageVersionsCentrally. Dependabot (US-011) will update this file.",
+      "dependsOn": [
+        2
+      ],
+      "labels": [
+        "type:story",
+        "epic:A-foundation",
+        "area:backend",
+        "good first issue"
+      ]
+    },
+    {
+      "id": 4,
+      "epic": "A",
+      "milestone": "M0 Foundation",
+      "title": "Enforce code style with .editorconfig and analyzers",
+      "story": "As a maintainer, I have .editorconfig and analyzers enforcing code style.",
+      "value": "Automated style rules end style discussions in reviews and keep the codebase uniform for new contributors.",
+      "acceptanceCriteria": [
+        ".editorconfig is in the repo root and covers C#, TypeScript, HTML and JSON",
+        "Roslyn analyzers are enabled and violations fail the build",
+        "\"dotnet format --verify-no-changes\" passes locally and is documented in CONTRIBUTING"
+      ],
+      "technicalNotes": "Wire the format check into CI in US-008.",
+      "dependsOn": [
+        3
+      ],
+      "labels": [
+        "type:story",
+        "epic:A-foundation",
+        "area:backend",
+        "good first issue"
+      ]
+    },
+    {
+      "id": 5,
+      "epic": "A",
+      "milestone": "M0 Foundation",
+      "title": "Create the Angular workspace with strict mode and ESLint",
+      "story": "As a developer, I have an Angular workspace with strict mode and ESLint.",
+      "value": "A strict, linted frontend from the start avoids costly cleanup later and sets the bar for contributions.",
+      "acceptanceCriteria": [
+        "The app lives in src/frontend/taskwright-web and uses standalone components, signals and the new control flow",
+        "TypeScript strict mode and Angular strict templates are on",
+        "\"npm run lint\" runs angular-eslint and Prettier and passes"
+      ],
+      "technicalNotes": "Add eslint-plugin-boundaries (or equivalent) later for the feature rules from section 1.7. See ADR 0011.",
+      "dependsOn": [],
+      "labels": [
+        "type:story",
+        "epic:A-foundation",
+        "area:frontend"
+      ]
+    },
+    {
+      "id": 6,
+      "epic": "A",
+      "milestone": "M0 Foundation",
+      "title": "Start the whole stack locally through the .NET Aspire app host",
+      "story": "As a developer, I can start the whole stack locally through the .NET Aspire app host (PostgreSQL container, API and web app, plus the Aspire dashboard).",
+      "value": "One command to a working dev environment lowers the barrier for contributors and gives free logs and health insight.",
+      "acceptanceCriteria": [
+        "Taskwright.AppHost starts a PostgreSQL container, the migration runner, the API and the Angular dev server",
+        "Running \"dotnet run --project Taskwright.AppHost\" opens the Aspire dashboard showing all resources as healthy",
+        "The README documents prerequisites (.NET SDK, Docker, Node)"
+      ],
+      "technicalNotes": "Uses Taskwright.ServiceDefaults (US-102). See ADR 0014.",
+      "dependsOn": [
+        2,
+        102
+      ],
+      "labels": [
+        "type:story",
+        "epic:A-foundation",
+        "area:devops"
+      ]
+    },
+    {
+      "id": 7,
+      "epic": "A",
+      "milestone": "M0 Foundation",
+      "title": "Run API, PostgreSQL and web with a single docker compose up",
+      "story": "As a self-hoster, I can run API, PostgreSQL and web with a single \"docker compose up\", without Aspire or the .NET SDK.",
+      "value": "Self-hosters need a simple path that does not depend on development tooling, which makes the project adoptable.",
+      "acceptanceCriteria": [
+        "docker-compose.yml starts postgres, the migration job, the API and the web container",
+        "The API starts only after the database is healthy and migrations have completed",
+        "After \"docker compose up\" the app is reachable on a documented local URL"
+      ],
+      "technicalNotes": "Settings come from .env (see US-105). Use health checks (US-013). See ADR 0014.",
+      "dependsOn": [
+        13,
+        104,
+        105
+      ],
+      "labels": [
+        "type:story",
+        "epic:A-foundation",
+        "area:devops"
+      ]
+    },
+    {
+      "id": 8,
+      "epic": "A",
+      "milestone": "M0 Foundation",
+      "title": "Build and test the backend in CI on every PR",
+      "story": "As a maintainer, CI builds and tests the backend on every PR.",
+      "value": "Fast automated feedback keeps main green and protects reviewers' time.",
+      "acceptanceCriteria": [
+        "ci-backend.yml runs restore, build, format check and tests on every pull request",
+        "Integration tests can start PostgreSQL through Testcontainers on the runner",
+        "The workflow is a required status check on main"
+      ],
+      "technicalNotes": "Cache NuGet packages. Upload test results as artifacts.",
+      "dependsOn": [
+        2,
+        4
+      ],
+      "labels": [
+        "type:story",
+        "epic:A-foundation",
+        "area:devops",
+        "area:testing"
+      ]
+    },
+    {
+      "id": 9,
+      "epic": "A",
+      "milestone": "M0 Foundation",
+      "title": "Lint, test and build the frontend in CI on every PR",
+      "story": "As a maintainer, CI lints, tests and builds the frontend on every PR.",
+      "value": "Catching frontend regressions before merge keeps the Pages deployment reliable.",
+      "acceptanceCriteria": [
+        "ci-frontend.yml runs npm ci, lint, unit tests (ChromeHeadless) and a production build",
+        "Failures block the merge",
+        "npm dependencies are cached"
+      ],
+      "technicalNotes": "Same Node version as the Pages workflow (22).",
+      "dependsOn": [
+        5
+      ],
+      "labels": [
+        "type:story",
+        "epic:A-foundation",
+        "area:devops",
+        "area:frontend"
+      ]
+    },
+    {
+      "id": 10,
+      "epic": "A",
+      "milestone": "M0 Foundation",
+      "title": "Deploy the Angular app to GitHub Pages from main",
+      "story": "As a maintainer, the Angular app deploys to GitHub Pages from main.",
+      "value": "A public, always-current site gives the project a face and is the base for the live demo.",
+      "acceptanceCriteria": [
+        "deploy-pages.yml builds with the correct --base-href and publishes the build output",
+        "index.html is copied to 404.html so deep links work",
+        "The Pages source is set to GitHub Actions and the site shows a hello page after merging to main"
+      ],
+      "technicalNotes": "Workflow is in section 3 of the architecture doc. Change --base-href if the repo name is not \"taskwright\". Check the Angular output folder after the first build.",
+      "dependsOn": [
+        5
+      ],
+      "labels": [
+        "type:story",
+        "epic:A-foundation",
+        "area:devops",
+        "area:frontend"
+      ]
+    },
+    {
+      "id": 11,
+      "epic": "A",
+      "milestone": "M0 Foundation",
+      "title": "Configure Dependabot",
+      "story": "As a maintainer, Dependabot keeps dependencies current.",
+      "value": "Timely updates reduce security exposure and avoid large upgrade debt.",
+      "acceptanceCriteria": [
+        "dependabot.yml covers nuget, npm, github-actions and docker",
+        "Updates run weekly and minor and patch updates are grouped",
+        "Dependabot PRs run the full CI pipeline"
+      ],
+      "technicalNotes": "Works with central package management (US-003).",
+      "dependsOn": [
+        3
+      ],
+      "labels": [
+        "type:story",
+        "epic:A-foundation",
+        "area:devops",
+        "good first issue"
+      ]
+    },
+    {
+      "id": 12,
+      "epic": "A",
+      "milestone": "M0 Foundation",
+      "title": "Add architecture tests for the dependency rule",
+      "story": "As a maintainer, architecture tests fail the build when the dependency rule is broken.",
+      "value": "Rules that are enforced by tests survive contributor turnover and keep Clean Architecture real.",
+      "acceptanceCriteria": [
+        "Taskwright.ArchitectureTests uses NetArchTest or ArchUnitNET",
+        "Tests fail when Domain references another layer, Application references Infrastructure or Api, or Infrastructure references Api",
+        "The tests run in the backend CI workflow"
+      ],
+      "technicalNotes": "Bounded-context and schema rules follow in US-107 and US-108. See ADR 0004 and 0005.",
+      "dependsOn": [
+        2,
+        8
+      ],
+      "labels": [
+        "type:story",
+        "epic:A-foundation",
+        "area:testing"
+      ]
+    },
+    {
+      "id": 13,
+      "epic": "A",
+      "milestone": "M0 Foundation",
+      "title": "Expose a health check endpoint",
+      "story": "As a developer, the API exposes a health check endpoint.",
+      "value": "Orchestrators (Compose, Cloud Run, Aspire) need health endpoints to start, route and restart services correctly.",
+      "acceptanceCriteria": [
+        "GET /health returns 200 when the API and database are reachable",
+        "GET /alive returns 200 when the process is running",
+        "Endpoints are excluded from authentication and appear in the Aspire dashboard"
+      ],
+      "technicalNotes": "Provided through Taskwright.ServiceDefaults.",
+      "dependsOn": [
+        2
+      ],
+      "labels": [
+        "type:story",
+        "epic:A-foundation",
+        "area:backend",
+        "area:devops"
+      ]
+    },
+    {
+      "id": 14,
+      "epic": "A",
+      "milestone": "M0 Foundation",
+      "title": "Publish an OpenAPI document",
+      "story": "As a developer, the API publishes an OpenAPI document.",
+      "value": "A machine-readable contract enables the generated client and keeps frontend and backend in sync.",
+      "acceptanceCriteria": [
+        "The OpenAPI document is served at a documented path in development",
+        "Every endpoint has a name, tags matching its feature, and typed request and response schemas",
+        "CI saves the document as a build artifact"
+      ],
+      "technicalNotes": "Use the built-in ASP.NET Core OpenAPI support. Minimal API endpoints per slice (ADR 0009).",
+      "dependsOn": [
+        2
+      ],
+      "labels": [
+        "type:story",
+        "epic:A-foundation",
+        "area:backend"
+      ]
+    },
+    {
+      "id": 15,
+      "epic": "A",
+      "milestone": "M0 Foundation",
+      "title": "Generate the frontend API client from the OpenAPI document",
+      "story": "As a developer, the frontend gets a generated API client from the OpenAPI document.",
+      "value": "Generated clients make contract drift impossible and remove hand-written DTO maintenance.",
+      "acceptanceCriteria": [
+        "An npm script generates typed API clients from the OpenAPI document",
+        "Generated code lives in a clearly marked folder and is not edited by hand",
+        "CI fails if the committed client is out of date with the backend contract"
+      ],
+      "technicalNotes": "Candidate tools: ng-openapi-gen or openapi-typescript. Record the choice in an ADR if it is not obvious.",
+      "dependsOn": [
+        14,
+        5
+      ],
+      "labels": [
+        "type:story",
+        "epic:A-foundation",
+        "area:frontend"
+      ]
+    },
+    {
+      "id": 16,
+      "epic": "A",
+      "milestone": "M0 Foundation",
+      "title": "Add structured logging with correlation IDs",
+      "story": "As a developer, I have structured logging with correlation IDs.",
+      "value": "Correlated logs make production issues traceable across API, database and background jobs.",
+      "acceptanceCriteria": [
+        "Logs are structured (JSON in production) and include a correlation ID per request",
+        "An incoming X-Correlation-Id header is honored and otherwise generated, and echoed in the response",
+        "The correlation ID appears in logs and in problem details responses"
+      ],
+      "technicalNotes": "Plays well with OpenTelemetry later (I4 is a later item).",
+      "dependsOn": [
+        2
+      ],
+      "labels": [
+        "type:story",
+        "epic:A-foundation",
+        "area:backend",
+        "area:devops"
+      ]
+    },
+    {
+      "id": 17,
+      "epic": "A",
+      "milestone": "M0 Foundation",
+      "title": "Return RFC 7807 problem details for errors",
+      "story": "As a developer, errors return RFC 7807 problem details.",
+      "value": "A consistent error format lets the frontend show precise messages and keeps the API predictable.",
+      "acceptanceCriteria": [
+        "Unhandled exceptions return a 500 problem details without stack traces in production",
+        "Result failures map to 400, 404, 409 or 422 problem details with a stable error code",
+        "Validation errors include a field-to-messages dictionary"
+      ],
+      "technicalNotes": "Use IProblemDetailsService and a global exception handler. Pairs with the Result type from section 1.5.",
+      "dependsOn": [
+        2
+      ],
+      "labels": [
+        "type:story",
+        "epic:A-foundation",
+        "area:backend"
+      ]
+    },
+    {
+      "id": 18,
+      "epic": "A",
+      "milestone": "M0 Foundation",
+      "title": "Add issue and PR templates and a CONTRIBUTING guide",
+      "story": "As a contributor, I have issue and PR templates and a CONTRIBUTING guide.",
+      "value": "Clear contribution rules raise the quality of issues and PRs and reduce maintainer effort.",
+      "acceptanceCriteria": [
+        "ISSUE_TEMPLATE contains bug report and feature request forms",
+        "PULL_REQUEST_TEMPLATE.md has a checklist including \"does this need an ADR?\"",
+        "CONTRIBUTING.md explains setup, branching (trunk-based), conventional commits and how to run all tests"
+      ],
+      "technicalNotes": "See US-119 for the ADR question.",
+      "dependsOn": [
+        1
+      ],
+      "labels": [
+        "type:story",
+        "epic:A-foundation",
+        "area:docs",
+        "good first issue"
+      ]
+    },
+    {
+      "id": 19,
+      "epic": "B",
+      "milestone": "M1 Core tasks (MVP)",
+      "title": "Create a project with a name",
+      "story": "As a user, I can create a project with a name.",
+      "value": "Projects are the container for all tasks, so this is the entry point of the product.",
+      "acceptanceCriteria": [
+        "A valid name (1 to 100 characters) creates a Project aggregate and it appears in my project list",
+        "An empty or too long name is rejected with a validation message",
+        "A ProjectCreated domain event is raised"
+      ],
+      "technicalNotes": "Slice Application/Planning/Projects/CreateProject with command, handler, validator and endpoint. Name is a value object. Workspace ownership is added in M2 (US-042), so keep the owner as a simple user reference for now.",
+      "dependsOn": [
+        2
+      ],
+      "labels": [
+        "type:story",
+        "epic:B-core-tasks",
+        "area:backend",
+        "area:frontend"
+      ]
+    },
+    {
+      "id": 20,
+      "epic": "B",
+      "milestone": "M1 Core tasks (MVP)",
+      "title": "Rename a project",
+      "story": "As a user, I can rename a project.",
+      "value": "Names change as work evolves, and users should not have to recreate projects.",
+      "acceptanceCriteria": [
+        "Renaming with a valid name updates the project and the list",
+        "Invalid names show the same validation as on creation",
+        "Renaming a project that does not exist returns a 404 problem details"
+      ],
+      "technicalNotes": "Reuse the project name value object.",
+      "dependsOn": [
+        19
+      ],
+      "labels": [
+        "type:story",
+        "epic:B-core-tasks",
+        "area:backend",
+        "area:frontend",
+        "good first issue"
+      ]
+    },
+    {
+      "id": 21,
+      "epic": "B",
+      "milestone": "M1 Core tasks (MVP)",
+      "title": "Archive and unarchive a project",
+      "story": "As a user, I can archive and unarchive a project.",
+      "value": "Archiving declutters the workspace without losing history.",
+      "acceptanceCriteria": [
+        "An archived project is hidden from the default list and can be shown with a filter",
+        "An archived project rejects new tasks (domain invariant)",
+        "Unarchiving restores normal behavior"
+      ],
+      "technicalNotes": "Invariant lives in the Project aggregate and is covered by domain unit tests.",
+      "dependsOn": [
+        19
+      ],
+      "labels": [
+        "type:story",
+        "epic:B-core-tasks",
+        "area:backend",
+        "area:frontend"
+      ]
+    },
+    {
+      "id": 22,
+      "epic": "B",
+      "milestone": "M1 Core tasks (MVP)",
+      "title": "List my projects",
+      "story": "As a user, I can see a list of my projects.",
+      "value": "Users need a starting point to navigate to their work.",
+      "acceptanceCriteria": [
+        "The list shows project name and open task count",
+        "Projects are sorted by name and archived projects are excluded by default",
+        "An empty state explains how to create the first project"
+      ],
+      "technicalNotes": "Query projects directly from EF (AsNoTracking + Select), bypassing the aggregate.",
+      "dependsOn": [
+        19
+      ],
+      "labels": [
+        "type:story",
+        "epic:B-core-tasks",
+        "area:backend",
+        "area:frontend"
+      ]
+    },
+    {
+      "id": 23,
+      "epic": "B",
+      "milestone": "M1 Core tasks (MVP)",
+      "title": "Create a task with a title in a project",
+      "story": "As a user, I can create a task with a title in a project.",
+      "value": "Capturing a task quickly is the core job of the application.",
+      "acceptanceCriteria": [
+        "A valid title (1 to 200 characters) creates a TaskItem in the project",
+        "A new task starts in the To do status",
+        "The new task shows up in the project's task list",
+        "A TaskCreated domain event is raised and creating a task in an archived project fails with a clear message"
+      ],
+      "technicalNotes": "Title is the TaskTitle value object. TaskId is a strongly typed ID.",
+      "dependsOn": [
+        19,
+        21
+      ],
+      "labels": [
+        "type:story",
+        "epic:B-core-tasks",
+        "area:backend",
+        "area:frontend"
+      ]
+    },
+    {
+      "id": 24,
+      "epic": "B",
+      "milestone": "M1 Core tasks (MVP)",
+      "title": "Add a description to a task",
+      "story": "As a user, I can add a description to a task.",
+      "value": "Context belongs next to the task so details do not get lost in other tools.",
+      "acceptanceCriteria": [
+        "A task can have an optional description",
+        "The description is shown in the task detail view",
+        "A maximum length is enforced and documented in the API contract"
+      ],
+      "technicalNotes": "Markdown rendering is handled in US-071. Store plain text for now.",
+      "dependsOn": [
+        23
+      ],
+      "labels": [
+        "type:story",
+        "epic:B-core-tasks",
+        "area:backend",
+        "area:frontend",
+        "good first issue"
+      ]
+    },
+    {
+      "id": 25,
+      "epic": "B",
+      "milestone": "M1 Core tasks (MVP)",
+      "title": "Edit a task's title and description",
+      "story": "As a user, I can edit a task's title and description.",
+      "value": "Tasks evolve, and users need to correct and refine them.",
+      "acceptanceCriteria": [
+        "Valid edits are saved and visible immediately",
+        "Invalid input shows validation messages",
+        "Concurrent edits are detected (see US-032)"
+      ],
+      "technicalNotes": "One slice (UpdateTask). Return the new concurrency token to the client.",
+      "dependsOn": [
+        23,
+        24
+      ],
+      "labels": [
+        "type:story",
+        "epic:B-core-tasks",
+        "area:backend",
+        "area:frontend"
+      ]
+    },
+    {
+      "id": 26,
+      "epic": "B",
+      "milestone": "M1 Core tasks (MVP)",
+      "title": "Change the status of a task",
+      "story": "As a user, I can change a task's status (To do, Doing, Done), and a task in the Done status counts as done.",
+      "value": "Status is the single source of truth for progress, and finishing work is the reward loop of a task manager.",
+      "acceptanceCriteria": [
+        "A status dropdown next to the title in the task detail and in the first column of the list offers To do, Doing and Done",
+        "Changing the status saves the task; moving it to Done raises TaskCompleted, and moving it out of Done reopens it",
+        "A task has no separate done checkbox: whether it is done follows from its status",
+        "The list visually distinguishes done tasks and can hide them"
+      ],
+      "technicalNotes": "Status is a value object with a fixed set of three values in M1. In M3 the statuses become the project's columns (US-047, US-050), so keep the status behavior and the \"is done\" rule inside the aggregate. Subtasks keep their own checkbox (US-061).",
+      "dependsOn": [
+        23
+      ],
+      "labels": [
+        "type:story",
+        "epic:B-core-tasks",
+        "area:backend",
+        "area:frontend"
+      ]
+    },
+    {
+      "id": 27,
+      "epic": "B",
+      "milestone": "M1 Core tasks (MVP)",
+      "title": "Delete a task with confirmation",
+      "story": "As a user, I can delete a task with confirmation.",
+      "value": "Users need to remove mistakes and obsolete work without accidental loss.",
+      "acceptanceCriteria": [
+        "A confirmation dialog is shown before deletion",
+        "Confirming deletes the task and removes it from the list",
+        "A TaskDeleted domain event is raised"
+      ],
+      "technicalNotes": "Hard delete is acceptable for the MVP. Revisit soft delete if the activity feed needs it (M5).",
+      "dependsOn": [
+        23
+      ],
+      "labels": [
+        "type:story",
+        "epic:B-core-tasks",
+        "area:backend",
+        "area:frontend"
+      ]
+    },
+    {
+      "id": 28,
+      "epic": "B",
+      "milestone": "M1 Core tasks (MVP)",
+      "title": "See all tasks of a project in a list",
+      "story": "As a user, I can see all tasks of a project in a list.",
+      "value": "The list view is the daily working surface of the MVP.",
+      "acceptanceCriteria": [
+        "Each row starts with a status dropdown (To do, Doing, Done), followed by the title and the creation date",
+        "Tasks load through a query slice that bypasses the aggregate",
+        "Large lists are handled by US-070 later, but the endpoint already supports paging parameters"
+      ],
+      "technicalNotes": "Slice Application/Planning/Tasks/ListTasks.",
+      "dependsOn": [
+        23
+      ],
+      "labels": [
+        "type:story",
+        "epic:B-core-tasks",
+        "area:backend",
+        "area:frontend"
+      ]
+    },
+    {
+      "id": 29,
+      "epic": "B",
+      "milestone": "M1 Core tasks (MVP)",
+      "title": "Show validation messages when input is invalid",
+      "story": "As a user, I see validation messages when input is invalid.",
+      "value": "Clear feedback prevents frustration and support questions.",
+      "acceptanceCriteria": [
+        "Field errors from the API problem details are displayed next to the matching form fields",
+        "Client-side validation mirrors the server rules where practical",
+        "Messages are accessible (associated with the input and announced to screen readers)"
+      ],
+      "technicalNotes": "Build one reusable form-error component in shared/.",
+      "dependsOn": [
+        17
+      ],
+      "labels": [
+        "type:story",
+        "epic:B-core-tasks",
+        "area:frontend",
+        "area:ux"
+      ]
+    },
+    {
+      "id": 30,
+      "epic": "B",
+      "milestone": "M1 Core tasks (MVP)",
+      "title": "Show friendly empty and loading states",
+      "story": "As a user, I see friendly empty states and loading states.",
+      "value": "Good states make the app feel finished and guide new users.",
+      "acceptanceCriteria": [
+        "Lists show a skeleton or spinner while loading",
+        "Empty projects and task lists explain the next step with a call to action",
+        "States are covered by component tests"
+      ],
+      "technicalNotes": "Use PrimeNG skeleton components wrapped in shared/.",
+      "dependsOn": [
+        22,
+        28
+      ],
+      "labels": [
+        "type:story",
+        "epic:B-core-tasks",
+        "area:frontend",
+        "area:ux"
+      ]
+    },
+    {
+      "id": 31,
+      "epic": "B",
+      "milestone": "M1 Core tasks (MVP)",
+      "title": "Show a clear message when the API is unreachable",
+      "story": "As a user, I see a clear message when the API is unreachable.",
+      "value": "Network failures should never look like a broken app, especially with a demo backend that can be asleep.",
+      "acceptanceCriteria": [
+        "Network errors and timeouts show a friendly message with a retry action",
+        "A functional HTTP interceptor classifies errors (offline, timeout, server error)",
+        "The message is distinct from validation and not-found errors"
+      ],
+      "technicalNotes": "Reused by the demo wake-up notice (US-115) and the demo fallback (US-116).",
+      "dependsOn": [
+        5
+      ],
+      "labels": [
+        "type:story",
+        "epic:B-core-tasks",
+        "area:frontend",
+        "area:ux"
+      ]
+    },
+    {
+      "id": 32,
+      "epic": "B",
+      "milestone": "M1 Core tasks (MVP)",
+      "title": "Protect task changes against concurrent overwrites",
+      "story": "As a developer, task changes are protected against concurrent overwrites.",
+      "value": "Without concurrency control, two users silently overwrite each other's edits.",
+      "acceptanceCriteria": [
+        "Aggregates carry an optimistic concurrency token (PostgreSQL xmin)",
+        "Updating with a stale token returns 409 problem details",
+        "An integration test proves the conflict behavior against real PostgreSQL"
+      ],
+      "technicalNotes": "Map xmin as a concurrency token in the EF configuration. See ADR 0007.",
+      "dependsOn": [
+        23
+      ],
+      "labels": [
+        "type:story",
+        "epic:B-core-tasks",
+        "area:backend"
+      ]
+    },
+    {
+      "id": 33,
+      "epic": "B",
+      "milestone": "M1 Core tasks (MVP)",
+      "title": "Raise domain events for task creation, completion and deletion",
+      "story": "As a developer, domain events are raised for task creation, completion and deletion.",
+      "value": "Events decouple side effects such as notifications and the activity feed from the core logic.",
+      "acceptanceCriteria": [
+        "TaskCreated and TaskDeleted are raised by the aggregate, and TaskCompleted when a task's status changes to Done",
+        "Events are dispatched after a successful SaveChanges",
+        "Unit tests assert that events are raised for each operation"
+      ],
+      "technicalNotes": "Outbox-based delivery follows in US-110 and US-111. Completion follows from the status change in US-026.",
+      "dependsOn": [
+        23,
+        26,
+        27
+      ],
+      "labels": [
+        "type:story",
+        "epic:B-core-tasks",
+        "area:backend"
+      ]
+    },
+    {
+      "id": 34,
+      "epic": "C",
+      "milestone": "M2 Auth & workspaces",
+      "title": "Register with email and password",
+      "story": "As a visitor, I can register with email and password.",
+      "value": "Accounts are the foundation for multi-user use and safe public deployment.",
+      "acceptanceCriteria": [
+        "A valid email and a strong password create a user via ASP.NET Core Identity",
+        "Duplicate emails are rejected without revealing more than necessary",
+        "Passwords are hashed and never logged"
+      ],
+      "technicalNotes": "Identity lives in the Identity bounded context. EmailAddress is a value object. See ADR 0010.",
+      "dependsOn": [],
+      "labels": [
+        "type:story",
+        "epic:C-auth-workspaces",
+        "area:backend",
+        "area:frontend",
+        "area:security"
+      ]
+    },
+    {
+      "id": 35,
+      "epic": "C",
+      "milestone": "M2 Auth & workspaces",
+      "title": "Log in and out",
+      "story": "As a visitor, I can log in and out.",
+      "value": "Users need secure access to their own data.",
+      "acceptanceCriteria": [
+        "Valid credentials return an access token and a refresh token",
+        "Invalid credentials return a generic error",
+        "Logging out invalidates the refresh token and clears client state"
+      ],
+      "technicalNotes": "Functional guards and interceptors on the Angular side. Rate limiting follows in US-044.",
+      "dependsOn": [
+        34
+      ],
+      "labels": [
+        "type:story",
+        "epic:C-auth-workspaces",
+        "area:backend",
+        "area:frontend",
+        "area:security"
+      ]
+    },
+    {
+      "id": 36,
+      "epic": "C",
+      "milestone": "M2 Auth & workspaces",
+      "title": "Stay logged in via refresh tokens",
+      "story": "As a user, I stay logged in via refresh tokens.",
+      "value": "Short-lived access tokens are secure, and refresh tokens keep sessions comfortable.",
+      "acceptanceCriteria": [
+        "An expired access token is renewed transparently by the HTTP interceptor",
+        "Refresh tokens rotate on use and a reused token revokes the session",
+        "Expired or revoked refresh tokens send the user to the login page"
+      ],
+      "technicalNotes": "Decide token storage on the client (memory plus httpOnly cookie, or other) and record it in an ADR.",
+      "dependsOn": [
+        35
+      ],
+      "labels": [
+        "type:story",
+        "epic:C-auth-workspaces",
+        "area:backend",
+        "area:frontend",
+        "area:security"
+      ]
+    },
+    {
+      "id": 37,
+      "epic": "C",
+      "milestone": "M2 Auth & workspaces",
+      "title": "Reset my password by email",
+      "story": "As a user, I can reset my password by email.",
+      "value": "Self-service recovery avoids lockouts and support requests.",
+      "acceptanceCriteria": [
+        "Requesting a reset sends an email with a time-limited link if the account exists",
+        "The response does not reveal whether the email exists",
+        "Using the link sets a new password and invalidates existing sessions"
+      ],
+      "technicalNotes": "Uses the email port in Application (IEmailSender). In development, emails go to a local catcher such as Papercut or Mailpit.",
+      "dependsOn": [
+        34
+      ],
+      "labels": [
+        "type:story",
+        "epic:C-auth-workspaces",
+        "area:backend",
+        "area:frontend"
+      ]
+    },
+    {
+      "id": 38,
+      "epic": "C",
+      "milestone": "M2 Auth & workspaces",
+      "title": "Confirm my email address",
+      "story": "As a user, I can confirm my email address.",
+      "value": "Verified emails protect against typos and abuse.",
+      "acceptanceCriteria": [
+        "Registration sends a confirmation link",
+        "Following the link marks the email as confirmed",
+        "Unconfirmed users get a clear prompt and can request a new link"
+      ],
+      "technicalNotes": "Decide whether login requires confirmation and document it. Demo accounts skip email (US-117).",
+      "dependsOn": [
+        34
+      ],
+      "labels": [
+        "type:story",
+        "epic:C-auth-workspaces",
+        "area:backend",
+        "area:frontend"
+      ]
+    },
+    {
+      "id": 39,
+      "epic": "C",
+      "milestone": "M2 Auth & workspaces",
+      "title": "Edit my profile (name, avatar)",
+      "story": "As a user, I can edit my profile (name, avatar).",
+      "value": "A personal profile makes collaboration human, especially for later assignments and comments.",
+      "acceptanceCriteria": [
+        "I can change my display name and upload or remove an avatar",
+        "Images are validated for type and size",
+        "Changes show immediately across the app"
+      ],
+      "technicalNotes": "Storage for avatars: start with database or local volume and keep it behind a port so it can change.",
+      "dependsOn": [
+        35
+      ],
+      "labels": [
+        "type:story",
+        "epic:C-auth-workspaces",
+        "area:backend",
+        "area:frontend",
+        "good first issue"
+      ]
+    },
+    {
+      "id": 40,
+      "epic": "C",
+      "milestone": "M2 Auth & workspaces",
+      "title": "Change my password",
+      "story": "As a user, I can change my password.",
+      "value": "Users must be able to rotate credentials.",
+      "acceptanceCriteria": [
+        "Changing requires the current password",
+        "The new password follows the password policy",
+        "Other sessions are signed out after the change"
+      ],
+      "technicalNotes": "Reuse password validation rules from registration.",
+      "dependsOn": [
+        35
+      ],
+      "labels": [
+        "type:story",
+        "epic:C-auth-workspaces",
+        "area:backend",
+        "area:frontend",
+        "area:security"
+      ]
+    },
+    {
+      "id": 41,
+      "epic": "C",
+      "milestone": "M2 Auth & workspaces",
+      "title": "Delete my account and data",
+      "story": "As a user, I can delete my account and data.",
+      "value": "Data deletion is a privacy right (GDPR) and builds trust.",
+      "acceptanceCriteria": [
+        "Deleting requires confirmation and the current password",
+        "Personal data is removed and content in shared workspaces is anonymized or reassigned",
+        "The user is logged out and cannot log in again"
+      ],
+      "technicalNotes": "Define ownership rules for sole owners of shared workspaces (M5) before implementing. Document the behavior in an ADR or docs page.",
+      "dependsOn": [
+        42
+      ],
+      "labels": [
+        "type:story",
+        "epic:C-auth-workspaces",
+        "area:backend",
+        "area:frontend",
+        "area:security"
+      ]
+    },
+    {
+      "id": 42,
+      "epic": "C",
+      "milestone": "M2 Auth & workspaces",
+      "title": "Create a personal workspace automatically",
+      "story": "As a user, I have a personal workspace created automatically.",
+      "value": "Every user needs a private home for projects from the first login.",
+      "acceptanceCriteria": [
+        "Registration creates a personal workspace with the user as owner",
+        "Existing M1 projects are migrated into a workspace by a tested migration",
+        "Workspace creation is handled through an event between Identity and Workspaces, not a shared entity"
+      ],
+      "technicalNotes": "Contexts talk through IDs and events. See ADR 0005.",
+      "dependsOn": [
+        34
+      ],
+      "labels": [
+        "type:story",
+        "epic:C-auth-workspaces",
+        "area:backend"
+      ]
+    },
+    {
+      "id": 43,
+      "epic": "C",
+      "milestone": "M2 Auth & workspaces",
+      "title": "Isolate data to workspaces I belong to",
+      "story": "As a user, I only ever see data from workspaces I belong to.",
+      "value": "Data isolation is the most important security property of a multi-user app.",
+      "acceptanceCriteria": [
+        "Every query and command is scoped to the current user's workspaces",
+        "Accessing another workspace's data returns 404",
+        "Integration tests cover cross-workspace access for each existing endpoint"
+      ],
+      "technicalNotes": "Enforce in the authorization decorator and, where useful, with EF global query filters. Add a test that fails when a new endpoint lacks authorization.",
+      "dependsOn": [
+        42
+      ],
+      "labels": [
+        "type:story",
+        "epic:C-auth-workspaces",
+        "area:backend",
+        "area:security",
+        "area:testing"
+      ]
+    },
+    {
+      "id": 44,
+      "epic": "C",
+      "milestone": "M2 Auth & workspaces",
+      "title": "Rate limit login and register endpoints",
+      "story": "As a maintainer, rate limiting protects login and register endpoints.",
+      "value": "Rate limits slow brute-force and abuse attempts on a public deployment.",
+      "acceptanceCriteria": [
+        "Login and register are limited per IP and per account identifier",
+        "Exceeding the limit returns 429 with a Retry-After header",
+        "Limits are configurable"
+      ],
+      "technicalNotes": "Use the built-in ASP.NET Core rate limiter. Demo accounts are limited further (US-117).",
+      "dependsOn": [
+        35
+      ],
+      "labels": [
+        "type:story",
+        "epic:C-auth-workspaces",
+        "area:backend",
+        "area:security"
+      ]
+    },
+    {
+      "id": 45,
+      "epic": "C",
+      "milestone": "M2 Auth & workspaces",
+      "title": "Configure security headers and CORS for the Pages origin",
+      "story": "As a maintainer, security headers and CORS are configured for the Pages origin.",
+      "value": "The Pages frontend and the Cloud Run API are on different origins, so CORS must be correct and no wider than necessary.",
+      "acceptanceCriteria": [
+        "CORS allows only configured origins, never a wildcard with credentials",
+        "Responses include standard security headers (HSTS, X-Content-Type-Options, frame protections, referrer policy)",
+        "The allowed origins come from configuration"
+      ],
+      "technicalNotes": "Check cookie settings (SameSite, Secure) against the token storage decision in US-036.",
+      "dependsOn": [
+        35
+      ],
+      "labels": [
+        "type:story",
+        "epic:C-auth-workspaces",
+        "area:backend",
+        "area:security"
+      ]
+    },
+    {
+      "id": 46,
+      "epic": "C",
+      "milestone": "M2 Auth & workspaces",
+      "title": "Keep secrets out of the repo",
+      "story": "As a maintainer, secrets are never stored in the repo.",
+      "value": "Leaked secrets in a public repo are an immediate security incident.",
+      "acceptanceCriteria": [
+        "Secrets are read from environment variables, user secrets or a secret store",
+        ".env is git-ignored and .env.example contains only safe placeholders",
+        "Secret scanning and push protection are enabled in the repo settings"
+      ],
+      "technicalNotes": "Applies to the Neon connection string and signing keys (US-114).",
+      "dependsOn": [
+        105
+      ],
+      "labels": [
+        "type:story",
+        "epic:C-auth-workspaces",
+        "area:devops",
+        "area:security",
+        "good first issue"
+      ]
+    },
+    {
+      "id": 47,
+      "epic": "D",
+      "milestone": "M3 Board",
+      "title": "Create default columns for a new project",
+      "story": "As a user, a new project comes with default columns (To do, Doing, Done).",
+      "value": "A usable board from the first second removes setup friction.",
+      "acceptanceCriteria": [
+        "Creating a project adds the columns To do, Doing and Done in that order",
+        "Existing projects get the default columns through a data migration that maps each task's M1 status to the column with the same name",
+        "Columns are entities inside the Project aggregate"
+      ],
+      "technicalNotes": "A task can only move to a column of its own project (invariant). Columns use the Rank value object for ordering. Columns replace the fixed M1 statuses: a task's status is its column, so the status dropdown (US-026) lists the project's columns.",
+      "dependsOn": [
+        19,
+        26
+      ],
+      "labels": [
+        "type:story",
+        "epic:D-board",
+        "area:backend",
+        "area:frontend"
+      ]
+    },
+    {
+      "id": 48,
+      "epic": "D",
+      "milestone": "M3 Board",
+      "title": "Add, rename, reorder and delete columns",
+      "story": "As a user, I can add, rename, reorder and delete columns.",
+      "value": "Teams have different workflows and need to shape the board.",
+      "acceptanceCriteria": [
+        "I can add, rename and reorder columns",
+        "Deleting a column that contains tasks requires moving them to another column first",
+        "At least one column always remains"
+      ],
+      "technicalNotes": "Reordering uses the Rank value object (fractional ranking) to avoid renumbering.",
+      "dependsOn": [
+        47
+      ],
+      "labels": [
+        "type:story",
+        "epic:D-board",
+        "area:backend",
+        "area:frontend"
+      ]
+    },
+    {
+      "id": 49,
+      "epic": "D",
+      "milestone": "M3 Board",
+      "title": "Show a Kanban board of a project",
+      "story": "As a user, I can see a Kanban board of a project.",
+      "value": "The board is the signature view of the product.",
+      "acceptanceCriteria": [
+        "The board shows columns with their tasks in rank order",
+        "The board loads through a dedicated query slice",
+        "Loading, empty and error states are handled"
+      ],
+      "technicalNotes": "Use PrimeNG for the UI and signals for state in the board feature's data-access.",
+      "dependsOn": [
+        47
+      ],
+      "labels": [
+        "type:story",
+        "epic:D-board",
+        "area:frontend"
+      ]
+    },
+    {
+      "id": 50,
+      "epic": "D",
+      "milestone": "M3 Board",
+      "title": "Drag a task to another column",
+      "story": "As a user, I can drag a task to another column.",
+      "value": "Drag and drop is the expected way to move work forward on a board.",
+      "acceptanceCriteria": [
+        "Dropping a task in another column moves it (MoveTask slice) and raises TaskMoved",
+        "The UI updates optimistically and rolls back with a message if the server rejects the move",
+        "A task cannot be moved to a column of another project"
+      ],
+      "technicalNotes": "Use Angular CDK drag and drop. See ADR 0012. Moving a task to another column is the same as changing its status (US-026).",
+      "dependsOn": [
+        49
+      ],
+      "labels": [
+        "type:story",
+        "epic:D-board",
+        "area:backend",
+        "area:frontend"
+      ]
+    },
+    {
+      "id": 51,
+      "epic": "D",
+      "milestone": "M3 Board",
+      "title": "Reorder tasks within a column",
+      "story": "As a user, I can reorder tasks within a column.",
+      "value": "Order expresses priority, and users expect to control it.",
+      "acceptanceCriteria": [
+        "Dragging a task between two others stores a rank between them",
+        "The new order persists after reload",
+        "Ranks are rebalanced when the gap becomes too small, without visible change"
+      ],
+      "technicalNotes": "Rank value object with fractional indexing or LexoRank-style strings.",
+      "dependsOn": [
+        50
+      ],
+      "labels": [
+        "type:story",
+        "epic:D-board",
+        "area:backend",
+        "area:frontend"
+      ]
+    },
+    {
+      "id": 52,
+      "epic": "D",
+      "milestone": "M3 Board",
+      "title": "Move a task through a keyboard-accessible menu",
+      "story": "As a user, I can move a task through a keyboard-accessible menu.",
+      "value": "Drag and drop alone excludes keyboard and assistive technology users.",
+      "acceptanceCriteria": [
+        "Each card has a menu to move the task to another column or position",
+        "The menu is fully operable with the keyboard and announced correctly by screen readers",
+        "The result of a move is announced through a live region"
+      ],
+      "technicalNotes": "Part of the WCAG 2.2 AA goal (US-091).",
+      "dependsOn": [
+        50
+      ],
+      "labels": [
+        "type:story",
+        "epic:D-board",
+        "area:frontend",
+        "area:ux"
+      ]
+    },
+    {
+      "id": 53,
+      "epic": "D",
+      "milestone": "M3 Board",
+      "title": "Set a work-in-progress limit per column",
+      "story": "As a user, I can set a work-in-progress limit per column.",
+      "value": "WIP limits support flow-based working and are a well-known Kanban feature.",
+      "acceptanceCriteria": [
+        "A column can have an optional limit",
+        "Exceeding the limit is shown visibly, and moves that exceed it are warned about (soft limit)",
+        "The limit is saved with the column"
+      ],
+      "technicalNotes": "Decide soft versus hard limit and record it in the story or an ADR. Soft limit is the suggested default.",
+      "dependsOn": [
+        48
+      ],
+      "labels": [
+        "type:story",
+        "epic:D-board",
+        "area:backend",
+        "area:frontend"
+      ]
+    },
+    {
+      "id": 54,
+      "epic": "D",
+      "milestone": "M3 Board",
+      "title": "Toggle between list and board view",
+      "story": "As a user, I can toggle between list and board view.",
+      "value": "Different tasks and people prefer different views of the same data.",
+      "acceptanceCriteria": [
+        "A toggle switches between list and board",
+        "The chosen view is remembered per user on the device",
+        "Both views show the same data and respect the same filters"
+      ],
+      "technicalNotes": "Persist the preference in local storage behind a small service.",
+      "dependsOn": [
+        28,
+        49
+      ],
+      "labels": [
+        "type:story",
+        "epic:D-board",
+        "area:frontend",
+        "good first issue"
+      ]
+    },
+    {
+      "id": 55,
+      "epic": "D",
+      "milestone": "M3 Board",
+      "title": "Persist board changes without a full reload",
+      "story": "As a user, board changes persist without a full reload.",
+      "value": "A board that reloads on each change feels broken.",
+      "acceptanceCriteria": [
+        "Moves, column edits and new tasks update the local state and are sent to the API in the background",
+        "Failures roll back the change and show a message",
+        "After a reload the board shows the same state"
+      ],
+      "technicalNotes": "SignalR real-time updates are a later item (I7), so this story is only about the current user's own changes.",
+      "dependsOn": [
+        50
+      ],
+      "labels": [
+        "type:story",
+        "epic:D-board",
+        "area:frontend"
+      ]
+    },
+    {
+      "id": 56,
+      "epic": "E",
+      "milestone": "M4 Organisation",
+      "title": "Set a task priority",
+      "story": "As a user, I can set a task priority.",
+      "value": "Priority helps users decide what to do first.",
+      "acceptanceCriteria": [
+        "A task has a priority (for example Low, Medium, High, Urgent) with a sensible default",
+        "Priority is visible on list rows and board cards",
+        "Changing priority is a domain operation with unit tests"
+      ],
+      "technicalNotes": "Priority is a value object.",
+      "dependsOn": [
+        23
+      ],
+      "labels": [
+        "type:story",
+        "epic:E-organisation",
+        "area:backend",
+        "area:frontend",
+        "good first issue"
+      ]
+    },
+    {
+      "id": 57,
+      "epic": "E",
+      "milestone": "M4 Organisation",
+      "title": "Set a due date and highlight overdue tasks",
+      "story": "As a user, I can set a due date and see overdue tasks highlighted.",
+      "value": "Deadlines drive most real-world work.",
+      "acceptanceCriteria": [
+        "A task can have an optional due date that can be cleared",
+        "Overdue open tasks are highlighted using color and an icon or text, not color alone",
+        "A DueDateChanged event is raised"
+      ],
+      "technicalNotes": "DueDate is a value object. Use an injected clock (IClock) so tests do not depend on the system time. Decide date-only versus date-time and time zone handling.",
+      "dependsOn": [
+        23
+      ],
+      "labels": [
+        "type:story",
+        "epic:E-organisation",
+        "area:backend",
+        "area:frontend"
+      ]
+    },
+    {
+      "id": 58,
+      "epic": "E",
+      "milestone": "M4 Organisation",
+      "title": "Create labels with colors per project",
+      "story": "As a user, I can create labels with colors per project.",
+      "value": "Labels let users categorize work in their own vocabulary.",
+      "acceptanceCriteria": [
+        "I can create, rename, recolor and delete labels in a project",
+        "Label names are unique per project",
+        "Colors have sufficient contrast with their text"
+      ],
+      "technicalNotes": "Label aggregate with Color value object. Deleting a label removes it from tasks.",
+      "dependsOn": [
+        19
+      ],
+      "labels": [
+        "type:story",
+        "epic:E-organisation",
+        "area:backend",
+        "area:frontend"
+      ]
+    },
+    {
+      "id": 59,
+      "epic": "E",
+      "milestone": "M4 Organisation",
+      "title": "Attach labels to a task",
+      "story": "As a user, I can attach labels to a task.",
+      "value": "Applying labels is what makes them useful for filtering.",
+      "acceptanceCriteria": [
+        "I can add and remove multiple labels on a task",
+        "Labels show on list rows and board cards",
+        "A task can only use labels from its own project"
+      ],
+      "technicalNotes": "Invariant is enforced in the aggregate and covered by tests.",
+      "dependsOn": [
+        58
+      ],
+      "labels": [
+        "type:story",
+        "epic:E-organisation",
+        "area:backend",
+        "area:frontend"
+      ]
+    },
+    {
+      "id": 60,
+      "epic": "E",
+      "milestone": "M4 Organisation",
+      "title": "Add subtasks to a task",
+      "story": "As a user, I can add subtasks to a task.",
+      "value": "Large tasks need to be broken down into steps.",
+      "acceptanceCriteria": [
+        "I can add subtasks with a title to a task",
+        "A subtask cannot have subtasks (domain invariant)",
+        "Subtasks show under the parent in the detail view"
+      ],
+      "technicalNotes": "Subtasks are entities inside the TaskItem aggregate.",
+      "dependsOn": [
+        23
+      ],
+      "labels": [
+        "type:story",
+        "epic:E-organisation",
+        "area:backend",
+        "area:frontend"
+      ]
+    },
+    {
+      "id": 61,
+      "epic": "E",
+      "milestone": "M4 Organisation",
+      "title": "Complete subtasks and show progress on the parent",
+      "story": "As a user, I can complete subtasks and see progress on the parent.",
+      "value": "Progress at a glance shows how far a task is.",
+      "acceptanceCriteria": [
+        "Completing a subtask updates the progress (for example 2 of 5) on the parent",
+        "Progress shows on list rows and board cards",
+        "Completing all subtasks does not change the parent's status automatically unless the user chooses it"
+      ],
+      "technicalNotes": "Keep the decision simple and document it. Subtasks keep a checkbox and have no status of their own. Linking tasks to each other is a later idea (I16).",
+      "dependsOn": [
+        60
+      ],
+      "labels": [
+        "type:story",
+        "epic:E-organisation",
+        "area:backend",
+        "area:frontend"
+      ]
+    },
+    {
+      "id": 62,
+      "epic": "E",
+      "milestone": "M4 Organisation",
+      "title": "Reorder subtasks",
+      "story": "As a user, I can reorder subtasks.",
+      "value": "Order often reflects the sequence of steps.",
+      "acceptanceCriteria": [
+        "I can reorder subtasks by drag and drop and by keyboard",
+        "The order persists",
+        "Ordering reuses the Rank value object"
+      ],
+      "technicalNotes": "Same ranking approach as US-051.",
+      "dependsOn": [
+        60,
+        51
+      ],
+      "labels": [
+        "type:story",
+        "epic:E-organisation",
+        "area:backend",
+        "area:frontend",
+        "good first issue"
+      ]
+    },
+    {
+      "id": 63,
+      "epic": "E",
+      "milestone": "M4 Organisation",
+      "title": "Search tasks by text",
+      "story": "As a user, I can search tasks by text.",
+      "value": "Search is how users find things once a project grows.",
+      "acceptanceCriteria": [
+        "Searching matches title and description, case- and accent-insensitive",
+        "Results can be limited to the current project or all my workspaces",
+        "Search is scoped to workspaces I belong to"
+      ],
+      "technicalNotes": "Start with PostgreSQL full-text search (tsvector with a GIN index) and avoid extra infrastructure.",
+      "dependsOn": [
+        28,
+        43
+      ],
+      "labels": [
+        "type:story",
+        "epic:E-organisation",
+        "area:backend",
+        "area:frontend",
+        "area:database"
+      ]
+    },
+    {
+      "id": 64,
+      "epic": "E",
+      "milestone": "M4 Organisation",
+      "title": "Filter by label, priority, assignee and due date",
+      "story": "As a user, I can filter by label, priority, assignee and due date.",
+      "value": "Filters turn big lists into focused work.",
+      "acceptanceCriteria": [
+        "I can combine filters and clear them",
+        "Filter state is reflected in the URL so views can be shared",
+        "Filters work in both list and board view"
+      ],
+      "technicalNotes": "Assignee filtering depends on assignment (US-077). Ship the filter without it first and extend it later.",
+      "dependsOn": [
+        59,
+        56,
+        57
+      ],
+      "labels": [
+        "type:story",
+        "epic:E-organisation",
+        "area:backend",
+        "area:frontend"
+      ]
+    },
+    {
+      "id": 65,
+      "epic": "E",
+      "milestone": "M4 Organisation",
+      "title": "Sort by due date, priority or created date",
+      "story": "As a user, I can sort by due date, priority or created date.",
+      "value": "Sorting reveals what is urgent or oldest.",
+      "acceptanceCriteria": [
+        "I can choose sort field and direction",
+        "Tasks without a due date are sorted last for due date sorting",
+        "The sort is part of the URL state"
+      ],
+      "technicalNotes": "Sorting happens server-side so it works with paging.",
+      "dependsOn": [
+        56,
+        57
+      ],
+      "labels": [
+        "type:story",
+        "epic:E-organisation",
+        "area:backend",
+        "area:frontend",
+        "good first issue"
+      ]
+    },
+    {
+      "id": 66,
+      "epic": "E",
+      "milestone": "M4 Organisation",
+      "title": "Save a filter as a named view",
+      "story": "As a user, I can save a filter as a named view.",
+      "value": "Frequently used filters should be one click away.",
+      "acceptanceCriteria": [
+        "I can save current filters and sorting under a name",
+        "I can rename, delete and open saved views",
+        "Saved views are private to me by default"
+      ],
+      "technicalNotes": "Decide whether team-shared views are in scope for M5 and note it in the story discussion.",
+      "dependsOn": [
+        64,
+        65
+      ],
+      "labels": [
+        "type:story",
+        "epic:E-organisation",
+        "area:backend",
+        "area:frontend"
+      ]
+    },
+    {
+      "id": 67,
+      "epic": "E",
+      "milestone": "M4 Organisation",
+      "title": "Show a My tasks, Today and Upcoming overview across projects",
+      "story": "As a user, I have a \"My tasks / Today / Upcoming\" overview across projects.",
+      "value": "A cross-project daily view makes the app a daily driver.",
+      "acceptanceCriteria": [
+        "Today shows open tasks due today or overdue across my workspaces",
+        "Upcoming shows tasks due in the next 7 days",
+        "My tasks shows tasks assigned to me, available once assignment exists"
+      ],
+      "technicalNotes": "A good candidate for a query bypassing the aggregates. CQRS read models in separate tables are out of scope (I11).",
+      "dependsOn": [
+        57
+      ],
+      "labels": [
+        "type:story",
+        "epic:E-organisation",
+        "area:backend",
+        "area:frontend"
+      ]
+    },
+    {
+      "id": 68,
+      "epic": "E",
+      "milestone": "M4 Organisation",
+      "title": "Duplicate a task",
+      "story": "As a user, I can duplicate a task.",
+      "value": "Recurring or similar work should not need retyping.",
+      "acceptanceCriteria": [
+        "Duplicating creates a new task with the same title, description, priority, labels and subtasks",
+        "The copy is open and placed in the same column",
+        "Comments, attachments and activity are not copied"
+      ],
+      "technicalNotes": "Raises TaskCreated for the copy.",
+      "dependsOn": [
+        60,
+        59
+      ],
+      "labels": [
+        "type:story",
+        "epic:E-organisation",
+        "area:backend",
+        "area:frontend",
+        "good first issue"
+      ]
+    },
+    {
+      "id": 69,
+      "epic": "E",
+      "milestone": "M4 Organisation",
+      "title": "Move a task to another project",
+      "story": "As a user, I can move a task to another project.",
+      "value": "Work sometimes belongs elsewhere, and users should not recreate it.",
+      "acceptanceCriteria": [
+        "Moving requires access to the target project in the same workspace",
+        "Labels that do not exist in the target are dropped or recreated, and the user is told which",
+        "The task lands in the first column of the target project"
+      ],
+      "technicalNotes": "Mind the invariant that a task can only be in a column of its own project. Document the label behavior.",
+      "dependsOn": [
+        59,
+        47
+      ],
+      "labels": [
+        "type:story",
+        "epic:E-organisation",
+        "area:backend",
+        "area:frontend"
+      ]
+    },
+    {
+      "id": 70,
+      "epic": "E",
+      "milestone": "M4 Organisation",
+      "title": "Use pagination or infinite scroll on large lists",
+      "story": "As a user, I can use pagination or infinite scroll on large lists.",
+      "value": "Large projects stay fast and usable.",
+      "acceptanceCriteria": [
+        "List endpoints support keyset (cursor) paging with a stable sort",
+        "The UI loads more items on demand",
+        "A performance test with thousands of tasks stays within an agreed response time"
+      ],
+      "technicalNotes": "Keyset paging scales better than offset paging in PostgreSQL.",
+      "dependsOn": [
+        28,
+        65
+      ],
+      "labels": [
+        "type:story",
+        "epic:E-organisation",
+        "area:backend",
+        "area:frontend"
+      ]
+    },
+    {
+      "id": 71,
+      "epic": "E",
+      "milestone": "M4 Organisation",
+      "title": "Write descriptions in Markdown",
+      "story": "As a user, I can write descriptions in Markdown.",
+      "value": "Markdown allows structure and formatting without a heavy editor.",
+      "acceptanceCriteria": [
+        "The description editor supports a Markdown preview",
+        "Rendered output is sanitized so scripts and unsafe HTML cannot run",
+        "Common formatting (headings, lists, code, links, task lists) renders correctly"
+      ],
+      "technicalNotes": "Sanitize on render, not only on input. Add a test with malicious input.",
+      "dependsOn": [
+        24
+      ],
+      "labels": [
+        "type:story",
+        "epic:E-organisation",
+        "area:frontend",
+        "area:security"
+      ]
+    },
+    {
+      "id": 72,
+      "epic": "F",
+      "milestone": "M5 Collaboration",
+      "title": "Create a shared workspace",
+      "story": "As an owner, I can create a shared workspace.",
+      "value": "Team use starts with a workspace that more than one person can join.",
+      "acceptanceCriteria": [
+        "I can create a workspace with a name and become its owner",
+        "I can switch between my personal and shared workspaces",
+        "Projects and tasks created inside belong to that workspace"
+      ],
+      "technicalNotes": "Workspaces bounded context. Data isolation rules from US-043 apply.",
+      "dependsOn": [
+        42,
+        43
+      ],
+      "labels": [
+        "type:story",
+        "epic:F-collaboration",
+        "area:backend",
+        "area:frontend"
+      ]
+    },
+    {
+      "id": 73,
+      "epic": "F",
+      "milestone": "M5 Collaboration",
+      "title": "Invite people by email",
+      "story": "As an owner, I can invite people by email.",
+      "value": "Invitations are how teams get onboarded.",
+      "acceptanceCriteria": [
+        "An owner or admin can invite an email address with a role",
+        "The invitee receives an email with a time-limited link",
+        "Pending invitations can be listed and revoked"
+      ],
+      "technicalNotes": "Works for people without an account yet (they register first). Uses IEmailSender.",
+      "dependsOn": [
+        72,
+        37
+      ],
+      "labels": [
+        "type:story",
+        "epic:F-collaboration",
+        "area:backend",
+        "area:frontend"
+      ]
+    },
+    {
+      "id": 74,
+      "epic": "F",
+      "milestone": "M5 Collaboration",
+      "title": "Accept or decline an invitation",
+      "story": "As an invitee, I can accept or decline an invitation.",
+      "value": "Consent keeps people in control of the workspaces they join.",
+      "acceptanceCriteria": [
+        "Accepting adds me to the workspace with the invited role",
+        "Declining marks the invitation as declined",
+        "Expired or revoked links show a clear message"
+      ],
+      "technicalNotes": "Membership is an entity of the Workspace aggregate.",
+      "dependsOn": [
+        73
+      ],
+      "labels": [
+        "type:story",
+        "epic:F-collaboration",
+        "area:backend",
+        "area:frontend"
+      ]
+    },
+    {
+      "id": 75,
+      "epic": "F",
+      "milestone": "M5 Collaboration",
+      "title": "Assign roles (owner, admin, member, viewer)",
+      "story": "As an owner, I can assign roles (owner, admin, member, viewer).",
+      "value": "Roles let teams control who can change what.",
+      "acceptanceCriteria": [
+        "Owners can change member roles",
+        "The permissions of each role are documented and enforced centrally in the authorization decorator",
+        "A workspace always has at least one owner"
+      ],
+      "technicalNotes": "Write the permission matrix in docs and test it.",
+      "dependsOn": [
+        74
+      ],
+      "labels": [
+        "type:story",
+        "epic:F-collaboration",
+        "area:backend",
+        "area:frontend",
+        "area:security"
+      ]
+    },
+    {
+      "id": 76,
+      "epic": "F",
+      "milestone": "M5 Collaboration",
+      "title": "Remove a member",
+      "story": "As an admin, I can remove a member.",
+      "value": "Teams change, and access must be revocable.",
+      "acceptanceCriteria": [
+        "Admins can remove members, but not owners",
+        "A removed member loses access immediately",
+        "Tasks assigned to the removed member become unassigned"
+      ],
+      "technicalNotes": "Raise a MemberRemoved event so assignments and notifications can react.",
+      "dependsOn": [
+        75
+      ],
+      "labels": [
+        "type:story",
+        "epic:F-collaboration",
+        "area:backend",
+        "area:frontend"
+      ]
+    },
+    {
+      "id": 77,
+      "epic": "F",
+      "milestone": "M5 Collaboration",
+      "title": "Assign a task to a workspace member",
+      "story": "As a member, I can assign a task to a workspace member.",
+      "value": "Assignment clarifies ownership of work.",
+      "acceptanceCriteria": [
+        "I can assign and unassign a task to a member of the workspace",
+        "Only members of the workspace can be assigned",
+        "TaskAssigned is raised and assignee filters (US-064) and My tasks (US-067) work"
+      ],
+      "technicalNotes": "Planning refers to the user by ID only, never by an Identity entity.",
+      "dependsOn": [
+        74
+      ],
+      "labels": [
+        "type:story",
+        "epic:F-collaboration",
+        "area:backend",
+        "area:frontend"
+      ]
+    },
+    {
+      "id": 78,
+      "epic": "F",
+      "milestone": "M5 Collaboration",
+      "title": "Comment on a task",
+      "story": "As a member, I can comment on a task.",
+      "value": "Discussion next to the work keeps context in one place.",
+      "acceptanceCriteria": [
+        "Members can add comments to a task",
+        "Comments show author and time in chronological order",
+        "Viewers cannot comment and CommentAdded is raised"
+      ],
+      "technicalNotes": "Comments are entities in the TaskItem aggregate. Support Markdown with sanitization like US-071.",
+      "dependsOn": [
+        74
+      ],
+      "labels": [
+        "type:story",
+        "epic:F-collaboration",
+        "area:backend",
+        "area:frontend"
+      ]
+    },
+    {
+      "id": 79,
+      "epic": "F",
+      "milestone": "M5 Collaboration",
+      "title": "Edit and delete my own comments",
+      "story": "As a member, I can edit and delete my own comments.",
+      "value": "People make mistakes and should be able to correct them.",
+      "acceptanceCriteria": [
+        "I can edit and delete only my own comments",
+        "Edited comments show an edited marker",
+        "Admins can delete any comment"
+      ],
+      "technicalNotes": "Authorization rule lives in the domain or handler, not only in the UI.",
+      "dependsOn": [
+        78
+      ],
+      "labels": [
+        "type:story",
+        "epic:F-collaboration",
+        "area:backend",
+        "area:frontend",
+        "good first issue"
+      ]
+    },
+    {
+      "id": 80,
+      "epic": "F",
+      "milestone": "M5 Collaboration",
+      "title": "Mention a teammate with @",
+      "story": "As a member, I can @mention a teammate.",
+      "value": "Mentions bring the right person into the conversation.",
+      "acceptanceCriteria": [
+        "Typing @ in a comment suggests workspace members",
+        "The mention is stored as a reference to the user",
+        "A mention raises an event for notifications (US-085)"
+      ],
+      "technicalNotes": "Store mentions structurally and render the name at read time, so renames are reflected.",
+      "dependsOn": [
+        78
+      ],
+      "labels": [
+        "type:story",
+        "epic:F-collaboration",
+        "area:backend",
+        "area:frontend"
+      ]
+    },
+    {
+      "id": 81,
+      "epic": "F",
+      "milestone": "M5 Collaboration",
+      "title": "See an activity feed per task",
+      "story": "As a member, I can see an activity feed per task.",
+      "value": "A history of changes builds trust and answers who changed what.",
+      "acceptanceCriteria": [
+        "The task detail shows creation, moves, assignments, due date changes and comments in time order",
+        "Entries show actor and time",
+        "The feed is built from domain events, without event sourcing (I10 is out)"
+      ],
+      "technicalNotes": "Store activity entries from domain events through the outbox handlers.",
+      "dependsOn": [
+        33,
+        110
+      ],
+      "labels": [
+        "type:story",
+        "epic:F-collaboration",
+        "area:backend",
+        "area:frontend"
+      ]
+    },
+    {
+      "id": 82,
+      "epic": "F",
+      "milestone": "M5 Collaboration",
+      "title": "See an activity feed per project",
+      "story": "As a member, I can see an activity feed per project.",
+      "value": "Teams need an overview of recent project changes.",
+      "acceptanceCriteria": [
+        "The project page shows recent activity across all tasks",
+        "The feed pages through older entries",
+        "Only users with access to the project see its activity"
+      ],
+      "technicalNotes": "Reuse the activity store from US-081 with a project-level query.",
+      "dependsOn": [
+        81
+      ],
+      "labels": [
+        "type:story",
+        "epic:F-collaboration",
+        "area:backend",
+        "area:frontend"
+      ]
+    },
+    {
+      "id": 83,
+      "epic": "F",
+      "milestone": "M5 Collaboration",
+      "title": "Viewers can read but not change anything",
+      "story": "As a viewer, I can read but not change anything.",
+      "value": "Read-only access allows stakeholders to follow work safely.",
+      "acceptanceCriteria": [
+        "Viewers see all content of the workspace but have no edit controls",
+        "Every write endpoint rejects viewers with 403",
+        "Integration tests cover write attempts by viewers on each write endpoint"
+      ],
+      "technicalNotes": "Hide controls in the UI, but enforce on the server.",
+      "dependsOn": [
+        75
+      ],
+      "labels": [
+        "type:story",
+        "epic:F-collaboration",
+        "area:backend",
+        "area:frontend",
+        "area:security",
+        "area:testing"
+      ]
+    },
+    {
+      "id": 84,
+      "epic": "G",
+      "milestone": "M6 Notifications & integrations",
+      "title": "Notify me in-app when I am assigned a task",
+      "story": "As a user, I get an in-app notification when I'm assigned a task.",
+      "value": "People should know when work lands on them.",
+      "acceptanceCriteria": [
+        "Assigning a task creates a notification for the assignee",
+        "Self-assignment does not notify",
+        "The notification links to the task"
+      ],
+      "technicalNotes": "Notifications bounded context consumes TaskAssigned through the outbox.",
+      "dependsOn": [
+        77,
+        110
+      ],
+      "labels": [
+        "type:story",
+        "epic:G-notifications",
+        "area:backend",
+        "area:frontend"
+      ]
+    },
+    {
+      "id": 85,
+      "epic": "G",
+      "milestone": "M6 Notifications & integrations",
+      "title": "Notify me when I am mentioned",
+      "story": "As a user, I get notified when I'm mentioned.",
+      "value": "Mentions are only useful if people see them.",
+      "acceptanceCriteria": [
+        "A mention creates a notification for the mentioned user",
+        "The notification links to the comment",
+        "Mentions of users without access to the project are ignored"
+      ],
+      "technicalNotes": "Consumes the mention event from US-080.",
+      "dependsOn": [
+        80,
+        110
+      ],
+      "labels": [
+        "type:story",
+        "epic:G-notifications",
+        "area:backend",
+        "area:frontend"
+      ]
+    },
+    {
+      "id": 86,
+      "epic": "G",
+      "milestone": "M6 Notifications & integrations",
+      "title": "Remind me before a task is due",
+      "story": "As a user, I get a reminder before a task is due.",
+      "value": "Reminders prevent missed deadlines.",
+      "acceptanceCriteria": [
+        "A background job creates a reminder notification a configurable time before the due date",
+        "Completed tasks and tasks with changed due dates do not produce stale reminders",
+        "Reminders are not sent twice"
+      ],
+      "technicalNotes": "Hosted background service using IClock. Idempotency through a reminder record.",
+      "dependsOn": [
+        57,
+        84
+      ],
+      "labels": [
+        "type:story",
+        "epic:G-notifications",
+        "area:backend"
+      ]
+    },
+    {
+      "id": 87,
+      "epic": "G",
+      "milestone": "M6 Notifications & integrations",
+      "title": "Choose which notifications I receive by email",
+      "story": "As a user, I can choose which notifications I receive by email.",
+      "value": "Control over email prevents notification fatigue.",
+      "acceptanceCriteria": [
+        "A settings page lets me toggle email per notification type",
+        "Disabled types never send email",
+        "Defaults are documented"
+      ],
+      "technicalNotes": "Send email via the outbox so it is retried. In the demo, email is disabled (US-117).",
+      "dependsOn": [
+        84,
+        85,
+        86
+      ],
+      "labels": [
+        "type:story",
+        "epic:G-notifications",
+        "area:backend",
+        "area:frontend"
+      ]
+    },
+    {
+      "id": 88,
+      "epic": "G",
+      "milestone": "M6 Notifications & integrations",
+      "title": "Mark notifications as read",
+      "story": "As a user, I can mark notifications as read.",
+      "value": "A clear unread state keeps the notification list useful.",
+      "acceptanceCriteria": [
+        "I can mark one or all notifications as read",
+        "An unread counter shows in the app header",
+        "Read notifications are visually distinct"
+      ],
+      "technicalNotes": "Query slice per notification list with paging.",
+      "dependsOn": [
+        84
+      ],
+      "labels": [
+        "type:story",
+        "epic:G-notifications",
+        "area:backend",
+        "area:frontend",
+        "good first issue"
+      ]
+    },
+    {
+      "id": 89,
+      "epic": "G",
+      "milestone": "M6 Notifications & integrations",
+      "title": "Deliver domain events reliably through an outbox",
+      "story": "As a maintainer, domain events are delivered reliably through an outbox.",
+      "value": "Reliable delivery prevents lost notifications and activity entries.",
+      "acceptanceCriteria": [
+        "Events written with an aggregate change are delivered at least once",
+        "Handlers are idempotent so duplicates do no harm",
+        "A test shows events survive a crash between save and dispatch"
+      ],
+      "technicalNotes": "Implementation is split into US-110 (write) and US-111 (process and retry). See ADR 0013.",
+      "dependsOn": [
+        110,
+        111
+      ],
+      "labels": [
+        "type:story",
+        "epic:G-notifications",
+        "area:backend"
+      ]
+    },
+    {
+      "id": 90,
+      "epic": "G",
+      "milestone": "M6 Notifications & integrations",
+      "title": "Register webhooks for task events",
+      "story": "As a developer, I can register webhooks for task events.",
+      "value": "Webhooks let other tools react to Taskwright events.",
+      "acceptanceCriteria": [
+        "A workspace admin can register a URL and choose event types",
+        "Deliveries are signed (HMAC) and retried with backoff",
+        "Failed deliveries are visible and a webhook is disabled after repeated failures"
+      ],
+      "technicalNotes": "Block requests to private network addresses (SSRF protection). Deliver through the outbox.",
+      "dependsOn": [
+        110,
+        111
+      ],
+      "labels": [
+        "type:story",
+        "epic:G-notifications",
+        "area:backend",
+        "area:security"
+      ]
+    },
+    {
+      "id": 91,
+      "epic": "H",
+      "milestone": "M7 Polish & quality",
+      "title": "Make the whole app usable with keyboard and screen reader (WCAG 2.2 AA)",
+      "story": "As a user, I can use the whole app with keyboard and screen reader (WCAG 2.2 AA).",
+      "value": "Accessibility is a requirement for inclusive use and a quality signal for an open source product.",
+      "acceptanceCriteria": [
+        "All flows can be completed with keyboard only and focus is always visible and logical",
+        "Automated checks (axe in component and Playwright tests) report no serious violations",
+        "A manual screen reader pass of the main flows is documented"
+      ],
+      "technicalNotes": "Builds on US-052. Include color contrast, live regions for dynamic updates and reduced motion support.",
+      "dependsOn": [
+        52
+      ],
+      "labels": [
+        "type:story",
+        "epic:H-polish-quality",
+        "area:frontend",
+        "area:ux",
+        "area:testing"
+      ]
+    },
+    {
+      "id": 92,
+      "epic": "H",
+      "milestone": "M7 Polish & quality",
+      "title": "Switch between light and dark mode",
+      "story": "As a user, I can switch between light and dark mode.",
+      "value": "Theme choice improves comfort and is expected in modern apps.",
+      "acceptanceCriteria": [
+        "Light, dark and system options are available and persisted",
+        "All screens meet contrast requirements in both themes",
+        "No flash of the wrong theme on load"
+      ],
+      "technicalNotes": "Use PrimeNG theming tokens.",
+      "dependsOn": [],
+      "labels": [
+        "type:story",
+        "epic:H-polish-quality",
+        "area:frontend",
+        "area:ux"
+      ]
+    },
+    {
+      "id": 93,
+      "epic": "H",
+      "milestone": "M7 Polish & quality",
+      "title": "Make the app work well on mobile screens",
+      "story": "As a user, the app works well on mobile screens.",
+      "value": "Many users check tasks on their phone.",
+      "acceptanceCriteria": [
+        "All main screens are usable at 360 px width without horizontal scrolling",
+        "Touch targets are large enough and the board is usable by touch",
+        "Playwright tests run with a mobile viewport"
+      ],
+      "technicalNotes": "Consider a column-per-screen board layout on small devices.",
+      "dependsOn": [
+        49
+      ],
+      "labels": [
+        "type:story",
+        "epic:H-polish-quality",
+        "area:frontend",
+        "area:ux"
+      ]
+    },
+    {
+      "id": 94,
+      "epic": "H",
+      "milestone": "M7 Polish & quality",
+      "title": "Support Dutch and English",
+      "story": "As a user, I can use the app in Dutch and English.",
+      "value": "Localization widens the audience and is a good pattern for contributor translations.",
+      "acceptanceCriteria": [
+        "All user-facing text is externalized and available in Dutch and English",
+        "The language follows the browser by default and can be changed in settings",
+        "Dates, numbers and relative times are formatted per language"
+      ],
+      "technicalNotes": "Pick one i18n approach (Angular built-in i18n or a runtime library such as Transloco) and record it in an ADR. Document how to add a language.",
+      "dependsOn": [],
+      "labels": [
+        "type:story",
+        "epic:H-polish-quality",
+        "area:frontend"
+      ]
+    },
+    {
+      "id": 95,
+      "epic": "H",
+      "milestone": "M7 Polish & quality",
+      "title": "Export my tasks as CSV or JSON",
+      "story": "As a user, I can export my tasks as CSV or JSON.",
+      "value": "Export prevents lock-in and supports data portability.",
+      "acceptanceCriteria": [
+        "I can export a project or a workspace as CSV or JSON",
+        "Exports include title, description, status, priority, due date, labels and assignee",
+        "Large exports stream and do not time out"
+      ],
+      "technicalNotes": "Document the JSON format so it can be re-imported.",
+      "dependsOn": [
+        28
+      ],
+      "labels": [
+        "type:story",
+        "epic:H-polish-quality",
+        "area:backend",
+        "area:frontend"
+      ]
+    },
+    {
+      "id": 96,
+      "epic": "H",
+      "milestone": "M7 Polish & quality",
+      "title": "Import tasks from CSV",
+      "story": "As a user, I can import tasks from CSV.",
+      "value": "Import lowers the barrier to switching from another tool.",
+      "acceptanceCriteria": [
+        "I can upload a CSV and map columns to task fields",
+        "A preview and validation report are shown before anything is imported",
+        "Invalid rows are reported with line numbers and valid rows can still be imported"
+      ],
+      "technicalNotes": "Limit file size and sanitize content. Reuse the CreateTask validation rules.",
+      "dependsOn": [
+        95
+      ],
+      "labels": [
+        "type:story",
+        "epic:H-polish-quality",
+        "area:backend",
+        "area:frontend"
+      ]
+    },
+    {
+      "id": 97,
+      "epic": "H",
+      "milestone": "M8 Community & 1.0",
+      "title": "Offer a demo mode on GitHub Pages with mocked data",
+      "story": "As a visitor, I can try a demo mode on GitHub Pages with mocked data.",
+      "value": "A zero-setup demo is the best advertisement for the project.",
+      "acceptanceCriteria": [
+        "Demo mode runs entirely in the browser using an in-memory mock API",
+        "It supports the main flows (projects, tasks, board) and resets on reload",
+        "A visible banner tells visitors that data is not saved"
+      ],
+      "technicalNotes": "Implement behind the generated API client interface so real and mock APIs are swappable (I5). Used as fallback by US-116.",
+      "dependsOn": [
+        15
+      ],
+      "labels": [
+        "type:story",
+        "epic:H-polish-quality",
+        "area:frontend"
+      ]
+    },
+    {
+      "id": 98,
+      "epic": "H",
+      "milestone": "M7 Polish & quality",
+      "title": "Cover the main user flows with Playwright E2E tests",
+      "story": "As a maintainer, Playwright E2E tests cover the main user flows.",
+      "value": "A small, stable E2E suite protects the flows that matter most.",
+      "acceptanceCriteria": [
+        "Tests cover register, login, create project, create task, move task on the board and logout",
+        "Tests run in CI against the Docker Compose stack",
+        "Failures upload traces and screenshots as artifacts"
+      ],
+      "technicalNotes": "Keep the suite small and fast. Details belong in lower test layers.",
+      "dependsOn": [
+        7,
+        9
+      ],
+      "labels": [
+        "type:story",
+        "epic:H-polish-quality",
+        "area:testing"
+      ]
+    },
+    {
+      "id": 99,
+      "epic": "H",
+      "milestone": "M8 Community & 1.0",
+      "title": "Tag releases with generated changelogs and published Docker images",
+      "story": "As a maintainer, releases are tagged with generated changelogs and published Docker images.",
+      "value": "A repeatable release process builds trust and makes upgrades predictable.",
+      "acceptanceCriteria": [
+        "Pushing a version tag creates a GitHub release with a changelog generated from conventional commits",
+        "Docker images are published to GHCR with version and latest tags",
+        "The release process is documented"
+      ],
+      "technicalNotes": "Related to US-112 (multi-architecture images). Use semantic versioning.",
+      "dependsOn": [
+        112
+      ],
+      "labels": [
+        "type:story",
+        "epic:H-polish-quality",
+        "area:devops"
+      ]
+    },
+    {
+      "id": 100,
+      "epic": "H",
+      "milestone": "M8 Community & 1.0",
+      "title": "Provide a good first issue list, architecture docs and ADRs for contributors",
+      "story": "As a contributor, I find a \"good first issue\" list, architecture docs and ADRs to get started.",
+      "value": "A welcoming onboarding path is how an open source project grows its contributor base.",
+      "acceptanceCriteria": [
+        "At least 10 issues are labeled \"good first issue\" with clear scope",
+        "docs/architecture explains the structure with diagrams",
+        "CONTRIBUTING links to the architecture docs and the ADR index"
+      ],
+      "technicalNotes": "Related to US-118. Keep docs in sync through the PR template question.",
+      "dependsOn": [
+        118,
+        18
+      ],
+      "labels": [
+        "type:story",
+        "epic:H-polish-quality",
+        "area:docs"
+      ]
+    },
+    {
+      "id": 101,
+      "epic": "I",
+      "milestone": "M0 Foundation",
+      "title": "Create the Taskwright.AppHost project",
+      "story": "As a maintainer, the repo has a Taskwright.AppHost project that wires PostgreSQL, the API, the migration runner and the Angular dev server.",
+      "value": "A single composition root for development keeps the local setup reproducible.",
+      "acceptanceCriteria": [
+        "AppHost references the API and migration runner and defines a PostgreSQL resource and the Angular dev server",
+        "The API waits for the migration runner to complete",
+        "Connection strings are injected automatically"
+      ],
+      "technicalNotes": "Implements the AppHost part of US-006. See ADR 0014.",
+      "dependsOn": [
+        2,
+        104
+      ],
+      "labels": [
+        "type:story",
+        "epic:I-decisions",
+        "area:devops"
+      ]
+    },
+    {
+      "id": 102,
+      "epic": "I",
+      "milestone": "M0 Foundation",
+      "title": "Create the Taskwright.ServiceDefaults project",
+      "story": "As a maintainer, a Taskwright.ServiceDefaults project gives every service health checks, structured logging and resilience defaults.",
+      "value": "Shared defaults make every service consistent without copy and paste.",
+      "acceptanceCriteria": [
+        "ServiceDefaults provides health endpoints, OpenTelemetry-ready logging and HTTP resilience defaults",
+        "The API and the migration runner both use it with one extension call",
+        "It has no dependency on Domain or Application"
+      ],
+      "technicalNotes": "Provides the endpoints in US-013 and the logging in US-016.",
+      "dependsOn": [
+        2
+      ],
+      "labels": [
+        "type:story",
+        "epic:I-decisions",
+        "area:backend",
+        "area:devops"
+      ]
+    },
+    {
+      "id": 103,
+      "epic": "I",
+      "milestone": "M0 Foundation",
+      "title": "Follow logs and health of every part in the Aspire dashboard",
+      "story": "As a developer, I can follow the logs and health of every part in the Aspire dashboard.",
+      "value": "Quick insight into the running system speeds up debugging.",
+      "acceptanceCriteria": [
+        "The dashboard shows logs, health and structured fields for PostgreSQL, the API, the migration runner and the web app",
+        "Correlation IDs are visible in structured logs",
+        "The README includes a short \"how to debug\" section"
+      ],
+      "technicalNotes": "Follows from US-101 and US-102.",
+      "dependsOn": [
+        101,
+        102
+      ],
+      "labels": [
+        "type:story",
+        "epic:I-decisions",
+        "area:devops",
+        "good first issue"
+      ]
+    },
+    {
+      "id": 104,
+      "epic": "I",
+      "milestone": "M0 Foundation",
+      "title": "Run database migrations through a separate migration runner",
+      "story": "As a developer, database migrations run through a separate migration runner, started by Aspire in development and as a job in production.",
+      "value": "Applying migrations separately avoids race conditions and keeps API startup fast and safe.",
+      "acceptanceCriteria": [
+        "Taskwright.Migrations applies EF Core migrations and exits with a clear code",
+        "The API does not run migrations on startup in production",
+        "The runner is used by Aspire, docker compose (as an init job) and the Cloud Run deployment"
+      ],
+      "technicalNotes": "See ADR 0007 and 0014.",
+      "dependsOn": [
+        2
+      ],
+      "labels": [
+        "type:story",
+        "epic:I-decisions",
+        "area:backend",
+        "area:devops",
+        "area:database"
+      ]
+    },
+    {
+      "id": 105,
+      "epic": "I",
+      "milestone": "M0 Foundation",
+      "title": "Provide .env.example and have docker-compose read it",
+      "story": "As a self-hoster, an .env.example lists every setting and secret with safe defaults, and docker-compose.yml reads it.",
+      "value": "One documented configuration file makes self-hosting predictable.",
+      "acceptanceCriteria": [
+        ".env.example lists every variable with a comment and a safe placeholder",
+        "docker-compose.yml reads values from .env and fails with a clear message when a required secret is missing",
+        "The real .env is git-ignored"
+      ],
+      "technicalNotes": "Never include real secrets (US-046). Created before US-007 so docker-compose.yml can read it from the start.",
+      "dependsOn": [],
+      "labels": [
+        "type:story",
+        "epic:I-decisions",
+        "area:devops",
+        "area:docs",
+        "good first issue"
+      ]
+    },
+    {
+      "id": 106,
+      "epic": "I",
+      "milestone": "M8 Community & 1.0",
+      "title": "Write a self-hosting guide",
+      "story": "As a self-hoster, a self-hosting guide explains requirements, upgrades, backups and reverse proxy setup.",
+      "value": "Good documentation decides whether people actually run the project themselves.",
+      "acceptanceCriteria": [
+        "docs/self-hosting.md covers requirements, installation, configuration, upgrades and rollback",
+        "It explains PostgreSQL backup and restore",
+        "It includes an example reverse proxy configuration with HTTPS"
+      ],
+      "technicalNotes": "Test the guide on a clean machine before release.",
+      "dependsOn": [
+        7,
+        105
+      ],
+      "labels": [
+        "type:story",
+        "epic:I-decisions",
+        "area:docs"
+      ]
+    },
+    {
+      "id": 107,
+      "epic": "I",
+      "milestone": "M1 Core tasks (MVP)",
+      "title": "Map each bounded context to its own PostgreSQL schema, verified by a test",
+      "story": "As a maintainer, one DbContext maps each bounded context to its own PostgreSQL schema, checked by a test.",
+      "value": "Schema separation keeps the contexts honest and eases a future split.",
+      "acceptanceCriteria": [
+        "Entities of each context are mapped to a schema named after the context (for example planning.Tasks, identity.Users)",
+        "A test fails when an entity is mapped to the default schema or to another context's schema",
+        "The EF configurations sit next to each aggregate's infrastructure code"
+      ],
+      "technicalNotes": "See ADR 0008.",
+      "dependsOn": [
+        2
+      ],
+      "labels": [
+        "type:story",
+        "epic:I-decisions",
+        "area:backend",
+        "area:database",
+        "area:testing"
+      ]
+    },
+    {
+      "id": 108,
+      "epic": "I",
+      "milestone": "M1 Core tasks (MVP)",
+      "title": "Add an architecture test that prevents cross-context references",
+      "story": "As a maintainer, an architecture test fails when one bounded context references another context's entities or tables.",
+      "value": "Contexts should only talk through IDs and events, and a test is the only reliable guard.",
+      "acceptanceCriteria": [
+        "A test fails when Planning code references Identity or Workspaces entities and vice versa",
+        "The test also fails on foreign keys between tables of different schemas",
+        "Allowed communication (IDs, integration events) is documented in the test"
+      ],
+      "technicalNotes": "Complements US-012. See ADR 0005.",
+      "dependsOn": [
+        12,
+        107
+      ],
+      "labels": [
+        "type:story",
+        "epic:I-decisions",
+        "area:testing"
+      ]
+    },
+    {
+      "id": 109,
+      "epic": "I",
+      "milestone": "M1 Core tasks (MVP)",
+      "title": "Wrap command and query handlers in decorators",
+      "story": "As a developer, command and query handlers are wrapped by decorators for validation, logging, transactions and authorization, each covered by tests.",
+      "value": "Cross-cutting concerns in one place keep handlers small and consistent.",
+      "acceptanceCriteria": [
+        "Validation, logging, transaction and authorization decorators wrap every handler",
+        "The order of decorators is defined and tested",
+        "Each decorator has unit tests and handler registration applies them automatically"
+      ],
+      "technicalNotes": "Hand-rolled dispatcher, no MediatR. See ADR 0006. Authorization becomes real in M2.",
+      "dependsOn": [
+        2
+      ],
+      "labels": [
+        "type:story",
+        "epic:I-decisions",
+        "area:backend",
+        "area:testing"
+      ]
+    },
+    {
+      "id": 110,
+      "epic": "I",
+      "milestone": "M6 Notifications & integrations",
+      "title": "Write domain events to an outbox table in the same transaction",
+      "story": "As a maintainer, domain events are written to an outbox table in the same transaction as the aggregate change.",
+      "value": "Writing events atomically with state is what guarantees no lost events.",
+      "acceptanceCriteria": [
+        "Events raised by aggregates are saved to an outbox table during SaveChanges",
+        "The outbox row and the aggregate change commit or roll back together",
+        "An integration test proves this against PostgreSQL"
+      ],
+      "technicalNotes": "Table in a dedicated schema. See ADR 0013.",
+      "dependsOn": [
+        33
+      ],
+      "labels": [
+        "type:story",
+        "epic:I-decisions",
+        "area:backend",
+        "area:database"
+      ]
+    },
+    {
+      "id": 111,
+      "epic": "I",
+      "milestone": "M6 Notifications & integrations",
+      "title": "Process the outbox with retries, backoff and a dead-letter record",
+      "story": "As a maintainer, the outbox processor retries failed events with backoff and keeps a dead-letter record.",
+      "value": "Failures in handlers must not block other events or disappear silently.",
+      "acceptanceCriteria": [
+        "A background service processes pending events in order per aggregate",
+        "Failures are retried with exponential backoff and moved to a dead-letter table after a maximum number of attempts",
+        "Dead-lettered events are visible through a log or an admin query"
+      ],
+      "technicalNotes": "Handlers must be idempotent (see US-089).",
+      "dependsOn": [
+        110
+      ],
+      "labels": [
+        "type:story",
+        "epic:I-decisions",
+        "area:backend"
+      ]
+    },
+    {
+      "id": 112,
+      "epic": "I",
+      "milestone": "M8 Community & 1.0",
+      "title": "Publish multi-architecture API and web images to GHCR on release",
+      "story": "As a maintainer, CI builds and publishes multi-architecture (amd64 and arm64) API and web images to GHCR on every release tag.",
+      "value": "arm64 images let people self-host on Raspberry Pi and Apple Silicon.",
+      "acceptanceCriteria": [
+        "A release tag triggers a build of API and web images for amd64 and arm64",
+        "Images are pushed to GHCR with version tags and latest",
+        "Images run as non-root and docker compose can pull them"
+      ],
+      "technicalNotes": "Use buildx with QEMU or native runners. Also scan images for vulnerabilities.",
+      "dependsOn": [
+        7
+      ],
+      "labels": [
+        "type:story",
+        "epic:I-decisions",
+        "area:devops"
+      ]
+    },
+    {
+      "id": 113,
+      "epic": "I",
+      "milestone": "M8 Community & 1.0",
+      "title": "Deploy the API image to Google Cloud Run with workload identity federation",
+      "story": "As a maintainer, GitHub Actions deploys the API image to Google Cloud Run without stored long-lived keys (workload identity federation).",
+      "value": "Keyless deployment removes the risk of leaked service account keys.",
+      "acceptanceCriteria": [
+        "deploy-demo-api.yml authenticates through OIDC and workload identity federation",
+        "A deployment on main updates the Cloud Run service",
+        "No service account key exists in repo or secrets"
+      ],
+      "technicalNotes": "See ADR 0015. Run the migration runner as a Cloud Run job before deploying.",
+      "dependsOn": [
+        112,
+        104
+      ],
+      "labels": [
+        "type:story",
+        "epic:I-decisions",
+        "area:devops",
+        "area:security"
+      ]
+    },
+    {
+      "id": 114,
+      "epic": "I",
+      "milestone": "M8 Community & 1.0",
+      "title": "Run the live demo database on Neon",
+      "story": "As a maintainer, the live demo database runs on Neon, with its connection string kept as a secret.",
+      "value": "A free hosted PostgreSQL keeps the demo cheap.",
+      "acceptanceCriteria": [
+        "A Neon project and database exist for the demo",
+        "The connection string is stored as a secret and is not in the repo",
+        "The API connects with TLS"
+      ],
+      "technicalNotes": "Cold starts of Neon and Cloud Run are covered by US-115.",
+      "dependsOn": [
+        46
+      ],
+      "labels": [
+        "type:story",
+        "epic:I-decisions",
+        "area:devops",
+        "area:database"
+      ]
+    },
+    {
+      "id": 115,
+      "epic": "I",
+      "milestone": "M8 Community & 1.0",
+      "title": "Show a notice when the demo backend is waking up",
+      "story": "As a visitor, I see a notice when the demo backend is waking up after idling, instead of a broken page.",
+      "value": "Scale-to-zero hosting has slow first requests, and visitors should understand that.",
+      "acceptanceCriteria": [
+        "The app shows a friendly waking-up message when the first request takes longer than a short threshold",
+        "The message disappears when the API responds",
+        "It is distinct from the unreachable message in US-031"
+      ],
+      "technicalNotes": "Use the interceptor from US-031.",
+      "dependsOn": [
+        31,
+        113
+      ],
+      "labels": [
+        "type:story",
+        "epic:I-decisions",
+        "area:frontend",
+        "area:ux"
+      ]
+    },
+    {
+      "id": 116,
+      "epic": "I",
+      "milestone": "M8 Community & 1.0",
+      "title": "Fall back to demo mode when the live API is unreachable",
+      "story": "As a visitor, the Pages site falls back to demo mode with mocked data when the live API is unreachable.",
+      "value": "The Pages site should always show something useful, even if the backend is down.",
+      "acceptanceCriteria": [
+        "After repeated failures or a timeout, the app offers or switches to demo mode",
+        "The banner explains that mocked data is shown",
+        "Switching back is possible when the API is available"
+      ],
+      "technicalNotes": "Uses the mock API from US-097.",
+      "dependsOn": [
+        97,
+        31
+      ],
+      "labels": [
+        "type:story",
+        "epic:I-decisions",
+        "area:frontend"
+      ]
+    },
+    {
+      "id": 117,
+      "epic": "I",
+      "milestone": "M8 Community & 1.0",
+      "title": "Reset demo data on a schedule and restrict demo accounts",
+      "story": "As a maintainer, the demo database is reset to seed data on a schedule, and demo accounts are rate limited and send no outgoing email.",
+      "value": "A public demo attracts abuse, and a periodic reset keeps it clean and safe.",
+      "acceptanceCriteria": [
+        "A scheduled job resets the demo database to seed data",
+        "Demo accounts are rate limited more strictly and cannot send email",
+        "Seed data and reset frequency are documented"
+      ],
+      "technicalNotes": "Never point the reset job at a non-demo database. Add a safeguard on the environment name.",
+      "dependsOn": [
+        114,
+        44
+      ],
+      "labels": [
+        "type:story",
+        "epic:I-decisions",
+        "area:devops",
+        "area:security"
+      ]
+    },
+    {
+      "id": 118,
+      "epic": "I",
+      "milestone": "M0 Foundation",
+      "title": "Add ADRs 0001 to 0016 with a template and an index",
+      "story": "As a contributor, ADRs 0001 to 0016 sit in docs/adr with a template and an index, so new decisions are easy to record.",
+      "value": "Documented decisions explain why the project looks the way it does and speed up onboarding.",
+      "acceptanceCriteria": [
+        "docs/adr contains ADR 0001 to 0016, a template and an index",
+        "Each ADR has context, decision and consequences",
+        "The index links to every ADR"
+      ],
+      "technicalNotes": "Titles of 0001 to 0015 are listed in section 8 of the architecture doc. ADR 0016 (dark-first design language) already exists as a file and only needs to be moved into docs/adr and added to the index.",
+      "dependsOn": [
+        1
+      ],
+      "labels": [
+        "type:story",
+        "epic:I-decisions",
+        "area:docs",
+        "good first issue"
+      ]
+    },
+    {
+      "id": 119,
+      "epic": "I",
+      "milestone": "M0 Foundation",
+      "title": "Ask in the PR template whether a change needs an ADR",
+      "story": "As a maintainer, the PR template asks whether a change needs a new or updated ADR.",
+      "value": "A small prompt in every PR keeps decisions documented.",
+      "acceptanceCriteria": [
+        "PULL_REQUEST_TEMPLATE.md contains an ADR checklist item",
+        "CONTRIBUTING explains when an ADR is needed",
+        "Reviewers can point to the template in comments"
+      ],
+      "technicalNotes": "Combine with US-018.",
+      "dependsOn": [
+        118,
+        18
+      ],
+      "labels": [
+        "type:story",
+        "epic:I-decisions",
+        "area:docs",
+        "good first issue"
+      ]
+    }
+  ]
+}

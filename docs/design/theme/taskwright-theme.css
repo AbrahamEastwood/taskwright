@@ -1,0 +1,31 @@
+/* src/frontend/taskwright-web/src/styles/theme.css
+   Tokens PrimeNG doesn't cover: purple accent, brand gradient, status tints. */
+
+:root {
+  --tw-blue: #4f8cff;
+  --tw-blue-light: #7fb0ff;
+  --tw-purple: #8b5cf6;
+  --tw-purple-light: #b79dfb;
+
+  --tw-success: #34d399;
+  --tw-warning: #fbbf24;
+  --tw-danger: #f87171;
+
+  /* Brand gradient: logo and hero moments only, never on UI controls. */
+  --tw-brand-gradient: linear-gradient(135deg, var(--tw-blue), var(--tw-purple));
+
+  /* Chip tints (background / text) */
+  --tw-chip-blue-bg: #1e2a4a;
+  --tw-chip-blue-fg: #7fb0ff;
+  --tw-chip-purple-bg: #2a2150;
+  --tw-chip-purple-fg: #b79dfb;
+  --tw-chip-amber-bg: #3a2a12;
+  --tw-chip-amber-fg: #fbbf24;
+}
+
+/* PrimeNG doesn't paint the page itself. */
+html.app-dark body {
+  background: #0b0d14;
+  color: #e8eaf2;
+  color-scheme: dark;
+}
