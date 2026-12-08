@@ -1,0 +1,54 @@
+name: Bug report
+description: Something does not work as expected
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for taking the time to report a bug. Please search existing issues first.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the problem and what you expected to happen instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Go to ...
+        2. Click ...
+        3. See error
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Frontend (Angular)
+        - Backend (API)
+        - Database / migrations
+        - Docker / self-hosting
+        - Docs
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      description: Release tag, image tag or commit SHA.
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Browser, OS, how you run Taskwright (Aspire, docker compose, demo site).
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      description: Include the correlation ID from the error response if you have one. Remove any secrets.
+      render: shell
