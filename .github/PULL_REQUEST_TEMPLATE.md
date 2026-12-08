@@ -1,6 +1,9 @@
 ## What and why
 
-<!-- Short description. Link the issue: "Closes #123". The issue must belong to a milestone. -->
+<!-- Short summary of the change and the reason for it. -->
+
+<!-- Link the issue: "Closes #123". The issue must belong to a milestone. -->
+Closes #
 
 ## Type of change
 
