@@ -17,6 +17,11 @@ Closes #
 - [ ] No: this follows existing decisions in `docs/adr`
 - [ ] Yes: I added or updated an ADR (new framework, new pattern, changed boundary, new infrastructure, anything hard to reverse)
 
+## Open spec
+
+- [ ] Behaviour changed: the OpenSpec change is included and archived (or: not needed, e.g. tooling, refactor, docs)
+- [ ] Hand-written code that differs from the spec: the spec is updated in this PR
+
 ## Checklist
 
 - [ ] The change lives in the correct feature slice and respects the dependency rule

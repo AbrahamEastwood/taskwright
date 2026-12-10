@@ -1,0 +1,32 @@
+schema: spec-driven
+
+context: |
+  Taskwright: open source task manager (MIT). Angular (standalone, signals, PrimeNG) frontend,
+  .NET backend (Minimal APIs), PostgreSQL via EF Core. DDD, Clean Architecture, feature slices.
+  Read before planning: AGENTS.md, docs/architecture, docs/adr (decisions are binding),
+  docs/design/README.md (design language, ADR 0016).
+  Bounded contexts: Identity, Workspaces, Planning, Notifications. They talk through IDs and events only.
+  Capability names in specs: <context>-<area>, e.g. planning-projects, planning-tasks,
+  planning-board, identity-auth, workspaces-membership.
+  Backlog: every GitHub issue is a story titled "[US-nnn] ..." with acceptance criteria and a milestone (M0..M8).
+  Domain rules: a task's status is the single source of truth for "done" (no done checkbox on tasks;
+  subtasks keep a checkbox). Priority levels: Low, Medium, High, Urgent.
+  Dependency rule: Domain <- Application <- Infrastructure/Api.
+  UI: dark-first, WCAG 2.2 AA, colour is never the only signal.
+  Architecture, tooling and infrastructure choices belong in an ADR, not in a spec.
+
+rules:
+  proposal:
+    - Reference the GitHub issue (US-nnn) and its milestone.
+    - Copy the story's acceptance criteria and mark any you propose to change.
+    - State which ADRs apply and whether a new ADR is needed.
+  specs:
+    - Use SHALL/MUST and WHEN/THEN scenarios.
+    - Describe observable behaviour, not implementation.
+    - One capability per bounded-context area.
+  design:
+    - Follow the existing ADRs. If you must deviate, say so and propose an ADR.
+  tasks:
+    - Group tasks per vertical slice (domain, application, API, frontend).
+    - Include the tests for each slice (domain, handler, integration, component).
+    - Keep tasks small enough for one agent session.

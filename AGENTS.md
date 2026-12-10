@@ -6,6 +6,27 @@ Instructions for AI coding agents (GitHub Copilot, Antigravity, Kiro, Claude and
 
 Task manager. Angular frontend (`src/frontend/taskwright-web`), .NET backend (`src/backend`), PostgreSQL through EF Core. DDD, Clean Architecture, feature slices. Bounded contexts: Identity, Workspaces, Planning, Notifications. Read `docs/architecture/architecture.md` first.
 
+## Spec-driven development with OpenSpec
+
+Taskwright uses [OpenSpec](https://github.com/Fission-AI/OpenSpec). Specs describe behaviour, ADRs describe architecture. Setup: `docs/setup-guide.md`.
+
+**Before you code a story (or any change that alters behaviour):**
+
+1. Read the GitHub issue (`[US-nnn]`), `openspec/config.yaml`, the relevant specs in `openspec/specs/` and the ADRs in `docs/adr/`.
+2. Create a change: `/opsx:propose us-nnn-short-name` (your tool may spell it `/opsx-propose`).
+3. Stop and let a human review the proposal, specs, design and tasks before implementing.
+4. Implement with `/opsx:apply`, one task at a time, tests included.
+5. When merged, `/opsx:archive` so the specs on main stay the source of truth.
+
+**Rules**
+
+- One issue is one change. Name it `short-name`. Split a story that is too large.
+- Small fixes, refactors and tooling work (M0 stories) do not need a change.
+- Never edit `openspec/changes/archive/` by hand.
+- If code and spec disagree, fix one of them in the same PR. Do not leave them diverged.
+- A new architecture decision needs an ADR, not only a spec.
+- Follow the dependency rule and the feature-slice layout. Architecture tests must pass.
+
 ## How to work on an issue
 
 1. Read the whole issue: acceptance criteria, domain rules, implementation notes, tests and **out of scope**. Do exactly what it asks, nothing more.
