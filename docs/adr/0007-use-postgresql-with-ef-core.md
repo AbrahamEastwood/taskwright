@@ -10,10 +10,10 @@ The backend needs a relational database that is free to host and easy for contri
 ## Decision
 
 - PostgreSQL is the database, accessed through EF Core (Npgsql).
-- Optimistic concurrency uses the PostgreSQL `xmin` column on aggregates (US-032).
-- Migrations live in Infrastructure and are applied by a separate migration runner, not on API startup in production (US-104).
+- Optimistic concurrency uses the PostgreSQL `xmin` column on aggregates (#151).
+- Migrations live in Infrastructure and are applied by a separate migration runner, not on API startup in production (#223).
 - Integration tests run against real PostgreSQL with Testcontainers.
-- Search starts with PostgreSQL full-text search (US-063).
+- Search starts with PostgreSQL full-text search (#182).
 
 ## Consequences
 

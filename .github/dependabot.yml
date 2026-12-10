@@ -1,6 +1,6 @@
 # Note: Dependabot reports an error for an ecosystem whose manifest does not exist yet.
 # If you add this before the solution, Angular app or Dockerfiles exist, expect
-# warnings until stories US-002, US-005 and US-007 land.
+# warnings until issues #121, #124 and #126 land.
 version: 2
 updates:
   - package-ecosystem: nuget

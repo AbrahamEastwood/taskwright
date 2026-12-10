@@ -11,7 +11,7 @@ Users need to sign in, and the project needs a first version that works without 
 
 - Own accounts with ASP.NET Core Identity first (registration, login, refresh tokens, password reset).
 - External login providers (Entra ID, Google, GitHub) come later. This is improvement I13.
-- Rate limiting protects login and register (US-044).
+- Rate limiting protects login and register (#163).
 
 ## Consequences
 
