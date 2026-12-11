@@ -15,7 +15,7 @@ The backend at `src/backend` is the US-002 skeleton: four projects (Domain, Appl
 **Non-Goals:**
 
 - The rest of the ServiceDefaults story (US-102, #221): service discovery, resilience, OpenTelemetry export and logging conventions. This change creates the project with health checks only; US-102 extends it.
-- AppHost orchestration and Aspire dashboard registration (US-101/US-103, #220/#222).
+- AppHost orchestration and Aspire dashboard registration (US-006/US-101/US-103, #125/#220/#222).
 - EF Core `DbContext` wiring and migrations (later stories). The database check talks to PostgreSQL directly, so it keeps working unchanged once EF Core arrives.
 - Authentication itself (M2). Only the anonymous marking of the two endpoints belongs here.
 
