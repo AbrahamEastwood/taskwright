@@ -27,7 +27,7 @@ Two criteria need a scope note rather than a change:
 ## Capabilities
 
 ### New Capabilities
-- `shared-health`: process liveness and API-plus-database readiness probes for the Taskwright backend, independent of any bounded context.
+- `platform-health`: process liveness and API-plus-database readiness probes for the Taskwright backend, independent of any bounded context.
 
 ### Modified Capabilities
 - None. `openspec/specs/` is empty; this is the first behavioural spec.

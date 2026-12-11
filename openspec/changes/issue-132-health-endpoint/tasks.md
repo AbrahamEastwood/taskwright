@@ -13,7 +13,7 @@
 ## 3. Integration tests
 
 - [ ] 3.1 Create `tests/Taskwright.Api.IntegrationTests` (xUnit, `Microsoft.AspNetCore.Mvc.Testing`, `Testcontainers.PostgreSql`) and add it to `Taskwright.sln` under a new `tests` solution folder; verify a targeted `dotnet build` of the test project passes
-- [ ] 3.2 Add tests covering the `shared-health` scenarios: `/alive` returns 200; `/health` returns 200 against a Testcontainers PostgreSQL with its connection string injected; `/health` returns 503 when the configured database is unreachable; verify `dotnet test` on the test project is green when Docker is available and reports the readiness tests' outcome otherwise
+- [ ] 3.2 Add tests covering the `platform-health` scenarios: `/alive` returns 200; `/health` returns 200 against a Testcontainers PostgreSQL with its connection string injected; `/health` returns 503 when the configured database is unreachable; verify `dotnet test` on the test project is green when Docker is available and reports the readiness tests' outcome otherwise
 
 ## 4. Solution-level verification
 
