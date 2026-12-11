@@ -8,7 +8,9 @@ context: |
   Bounded contexts: Identity, Workspaces, Planning, Notifications. They talk through IDs and events only.
   Capability names in specs: <context>-<area>, e.g. planning-projects, planning-tasks,
   planning-board, identity-auth, workspaces-membership.
-  Backlog: every GitHub issue is a story titled "[US-nnn] ..." with acceptance criteria and a milestone (M0..M8).
+  Backlog: every GitHub issue is tracked by its GitHub issue ID (#nnn) with acceptance criteria and a milestone (M0..M8).
+  Change naming: every folder in openspec/changes/ MUST start with issue-XXX- (where XXX is the GitHub issue ID), e.g. issue-122-central-package-management.
+  Never use us-XXX or US-XXX references anywhere in the repo; use GitHub issue IDs (#XXX / issue-XXX) only.
   Domain rules: a task's status is the single source of truth for "done" (no done checkbox on tasks;
   subtasks keep a checkbox). Priority levels: Low, Medium, High, Urgent.
   Dependency rule: Domain <- Application <- Infrastructure/Api.
@@ -17,7 +19,7 @@ context: |
 
 rules:
   proposal:
-    - Reference the GitHub issue (US-nnn) and its milestone.
+    - Reference the GitHub issue (#nnn) and its milestone. Never use us-XXX / US-XXX references.
     - Copy the story's acceptance criteria and mark any you propose to change.
     - State which ADRs apply and whether a new ADR is needed.
   specs:

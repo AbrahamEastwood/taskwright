@@ -12,15 +12,16 @@ Taskwright uses [OpenSpec](https://github.com/Fission-AI/OpenSpec). Specs descri
 
 **Before you code a story (or any change that alters behaviour):**
 
-1. Read the GitHub issue (`[US-nnn]`), `openspec/config.yaml`, the relevant specs in `openspec/specs/` and the ADRs in `docs/adr/`.
-2. Create a change: `/opsx:propose us-nnn-short-name` (your tool may spell it `/opsx-propose`).
+1. Read the GitHub issue (`#nnn`), `openspec/config.yaml`, the relevant specs in `openspec/specs/` and the ADRs in `docs/adr/`.
+2. Create a change: `/opsx:propose issue-nnn-short-name` (your tool may spell it `/opsx-propose`). Every folder in `openspec/changes/` must start with `issue-XXX-`, where `XXX` is the GitHub issue ID.
 3. Stop and let a human review the proposal, specs, design and tasks before implementing.
 4. Implement with `/opsx:apply`, one task at a time, tests included.
 5. When merged, `/opsx:archive` so the specs on main stay the source of truth.
 
 **Rules**
 
-- One issue is one change. Name it `short-name`. Split a story that is too large.
+- One issue is one change. Name every change folder `issue-XXX-short-name`, where `XXX` is the GitHub issue ID. Split an issue that is too large.
+- Never use `us-XXX` or `US-XXX` references anywhere in the repository; reference GitHub issue IDs only (`#XXX` / `issue-XXX`).
 - Small fixes, refactors and tooling work (M0 stories) do not need a change.
 - Never edit `openspec/changes/archive/` by hand.
 - If code and spec disagree, fix one of them in the same PR. Do not leave them diverged.
@@ -49,7 +50,7 @@ npm run lint
 npm test -- --watch=false
 ```
 
-The frontend API client is generated from the OpenAPI document. Regenerate it whenever the API changes (the script is added with backlog story 15; check `package.json`).
+The frontend API client is generated from the OpenAPI document. Regenerate it whenever the API changes (the script is added with issue #134; check `package.json`).
 
 ## Architecture rules (the build enforces most of them)
 

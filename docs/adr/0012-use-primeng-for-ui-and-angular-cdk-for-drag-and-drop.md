@@ -10,8 +10,8 @@ The app needs a full set of accessible UI components and drag and drop for the b
 ## Decision
 
 - PrimeNG is the UI library, wrapped in `shared/` where useful.
-- Angular CDK drag and drop is used for the board (US-050).
-- Moving a task must also be possible with a keyboard-accessible menu (US-052).
+- Angular CDK drag and drop is used for the board (#169).
+- Moving a task must also be possible with a keyboard-accessible menu (#171).
 - The visual theme is defined in ADR 0016.
 
 ## Consequences

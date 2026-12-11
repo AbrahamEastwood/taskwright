@@ -11,7 +11,7 @@ Taskwright has distinct areas of responsibility, but a distributed system would 
 
 - One deployable application, split into bounded contexts that start as folders in one solution: **Identity**, **Workspaces**, **Planning** and **Notifications**.
 - Contexts communicate through IDs and domain or integration events, never through shared entities.
-- Architecture tests fail when one context references another context's entities or tables (US-108). This is improvement I1.
+- Architecture tests fail when one context references another context's entities or tables (#227). This is improvement I1.
 
 ## Consequences
 
