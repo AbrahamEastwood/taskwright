@@ -10,10 +10,10 @@ The project wants a public live demo that costs little to run.
 ## Decision
 
 - Frontend on GitHub Pages, API on Google Cloud Run, PostgreSQL on Neon.
-- GitHub Actions deploys to Cloud Run with workload identity federation, without long-lived keys (US-113).
-- The Neon connection string is stored as a secret (US-114).
-- The app shows a notice while the backend wakes up (US-115) and falls back to demo mode with mocked data when the API is unreachable (US-116, improvement I5).
-- The demo database is reset on a schedule, and demo accounts are rate limited and send no email (US-117).
+- GitHub Actions deploys to Cloud Run with workload identity federation, without long-lived keys (#232).
+- The Neon connection string is stored as a secret (#233).
+- The app shows a notice while the backend wakes up (#234) and falls back to demo mode with mocked data when the API is unreachable (#235, improvement I5).
+- The demo database is reset on a schedule, and demo accounts are rate limited and send no email (#236).
 
 ## Consequences
 

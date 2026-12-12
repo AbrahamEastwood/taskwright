@@ -12,7 +12,7 @@ Each bounded context should have its own persistence boundary without the overhe
 - A single `DbContext` maps each bounded context to its own PostgreSQL schema (`planning.Tasks`, `identity.Users`).
 - Mapping goes through `IEntityTypeConfiguration<T>` classes next to the aggregate's infrastructure code.
 - Strongly typed IDs and value objects use value converters.
-- A test fails when an entity is mapped to the default schema or to another context's schema (US-107).
+- A test fails when an entity is mapped to the default schema or to another context's schema (#226).
 
 ## Consequences
 

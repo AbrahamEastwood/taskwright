@@ -14,7 +14,7 @@ The maintainer wants a codebase that shows good architecture and stays maintaina
 - **DDD:** aggregates protect invariants, value objects replace primitives, domain events describe what happened.
 - **Same shape front and back:** feature folders on both sides, named the same.
 - Handlers return a `Result<T>` and do not throw for expected failures. Queries may bypass the aggregates and project straight from EF (`AsNoTracking` + `Select`).
-- Architecture tests (NetArchTest or ArchUnitNET) enforce the dependency rule (US-012).
+- Architecture tests (NetArchTest or ArchUnitNET) enforce the dependency rule (#131).
 
 ## Consequences
 

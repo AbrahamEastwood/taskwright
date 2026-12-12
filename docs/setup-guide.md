@@ -80,7 +80,7 @@ After upgrading the CLI, run `openspec update` in the repo to refresh the agent 
 | Step | Command | Result |
 | --- | --- | --- |
 | Think (optional) | `/opsx:explore` | Options, no files changed |
-| Plan | `/opsx:propose us-026-task-status` | `openspec/changes/us-026-task-status/` with proposal, specs, design and tasks |
+| Plan | `/opsx:propose issue-145-task-status` | `openspec/changes/issue-145-task-status/` with proposal, specs, design and tasks |
 | Review | you | Read and edit the artifacts. Nothing is coded yet |
 | Build | `/opsx:apply` | The agent works through `tasks.md` |
 | Close | `/opsx:archive` | Deltas merge into `openspec/specs/`, change moves to the archive |
@@ -89,7 +89,8 @@ Check progress with `openspec list`.
 
 ## 6. Taskwright conventions
 
-- One GitHub issue (`[US-nnn]`) is one change. Name it `us-nnn-short-name`.
+- One GitHub issue (`#nnn`) is one change. Every folder in `openspec/changes/` must start with `issue-XXX-`, where `XXX` is the GitHub issue ID (`issue-XXX-short-name`).
+- Never use `us-XXX` or `US-XXX` references anywhere in the repo; always use GitHub issue IDs (`#nnn` / `issue-nnn`).
 - Put the issue link and the acceptance criteria in the proposal.
 - Specs describe behaviour. Architecture and tooling decisions go in an ADR (`docs/adr/`).
 - Not everything needs a change: M0 tooling stories, refactors and typo fixes can go straight to a PR.

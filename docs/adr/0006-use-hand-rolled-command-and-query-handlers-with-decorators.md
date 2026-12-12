@@ -10,7 +10,7 @@ Commands and queries need a dispatcher and shared cross-cutting behavior.
 ## Decision
 
 - A hand-rolled dispatcher with small handler interfaces.
-- Decorators wrap every handler for validation, logging, transactions and authorization, in a defined and tested order (US-109).
+- Decorators wrap every handler for validation, logging, transactions and authorization, in a defined and tested order (#228).
 - No MediatR and no Wolverine.
 
 ## Consequences

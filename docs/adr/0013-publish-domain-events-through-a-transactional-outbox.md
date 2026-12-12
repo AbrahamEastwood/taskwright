@@ -9,9 +9,9 @@ Notifications, the activity feed and webhooks react to domain events, and those 
 
 ## Decision
 
-- Domain events are written to an outbox table in the same transaction as the aggregate change (US-110).
-- A background processor delivers them at least once, with retries, exponential backoff and a dead-letter record (US-111).
-- Handlers are idempotent, so duplicates do no harm (US-089).
+- Domain events are written to an outbox table in the same transaction as the aggregate change (#229).
+- A background processor delivers them at least once, with retries, exponential backoff and a dead-letter record (#230).
+- Handlers are idempotent, so duplicates do no harm (#208).
 - This is improvement I2.
 
 ## Consequences

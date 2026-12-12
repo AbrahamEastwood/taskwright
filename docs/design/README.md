@@ -45,9 +45,9 @@ Visual identity and screen designs. The decisions behind them are in [ADR 0016](
 Rules:
 
 - Priority is always shown with color, glyph and text. Color alone never carries meaning.
-- Labels are purple by default and can be recolored per project (US-058).
+- Labels are purple by default and can be recolored per project (#177).
 - Avatars are neutral gray (`#272C3D` with `#E8EAF2`), so they are not mistaken for labels.
-- A task is done when its status is Done. There is no separate done checkbox on tasks (US-026). Subtasks keep a checkbox.
+- A task is done when its status is Done. There is no separate done checkbox on tasks (#145). Subtasks keep a checkbox.
 
 ## Logo
 
@@ -75,23 +75,23 @@ Add `class="app-dark"` to `<html>` in `index.html`, and import `theme.css` in th
 
 ### App shell
 
-- **Sidebar (desktop):** logo, workspace switcher (US-072), search, Today / Upcoming / My tasks (US-067), project list with open task counts (US-022), collapsed Archived group, user menu at the bottom.
-- **Header:** breadcrumb, List/Board toggle (US-054), alerts with an unread counter (US-088), avatar.
-- **Phone:** the sidebar becomes a menu button, the board shows one column at a time through tabs (US-093), and a floating + button adds a task.
+- **Sidebar (desktop):** logo, workspace switcher (#191), search, Today / Upcoming / My tasks (#186), project list with open task counts (#141), collapsed Archived group, user menu at the bottom.
+- **Header:** breadcrumb, List/Board toggle (#173), alerts with an unread counter (#207), avatar.
+- **Phone:** the sidebar becomes a menu button, the board shows one column at a time through tabs (#212), and a floating + button adds a task.
 - M1 ships a slimmer shell: the workspace switcher and alerts arrive in M5 and M6.
 
 ### Board
 
 - Toolbar: List/Board toggle, search, filter, **+ Add task**, and a priority legend.
-- Columns To do, Doing and Done with a count; a work-in-progress limit shows as "2 / 3" (US-053). Each column has an **+ Add task** link, and a **+ Add column** slot ends the row.
-- Card: title, ⋯ menu for a keyboard-accessible move (US-052), purple labels, priority chip, overdue chip, subtask progress, due date, avatar.
-- Dragging: the held card gets a purple outline and the drop target a dashed blue outline (US-050).
+- Columns To do, Doing and Done with a count; a work-in-progress limit shows as "2 / 3" (#172). Each column has an **+ Add task** link, and a **+ Add column** slot ends the row.
+- Card: title, ⋯ menu for a keyboard-accessible move (#171), purple labels, priority chip, overdue chip, subtask progress, due date, avatar.
+- Dragging: the held card gets a purple outline and the drop target a dashed blue outline (#169).
 
 ### List
 
 - First column is the **status dropdown**, then title (with subtask count), priority, labels, due date and a ⋯ menu.
-- Removable filter chips, **Save as view** (US-066), sort indicator on the column header (US-065), no due date sorts last.
-- Done tasks are in a collapsed group. A footer shows "Showing 5 of 48 · Load more" (US-070).
+- Removable filter chips, **Save as view** (#185), sort indicator on the column header (#184), no due date sorts last.
+- Done tasks are in a collapsed group. A footer shows "Showing 5 of 48 · Load more" (#189).
 - The focused row shows a blue focus outline.
 
 ### Task detail panel
@@ -99,13 +99,13 @@ Add `class="app-dark"` to `<html>` in `index.html`, and import `theme.css` in th
 - Opens as a side panel over the board (full screen on phone).
 - Header: **status dropdown** (To do, Doing, Done) next to an editable title, ⋯ menu (duplicate, move, delete) and close. A "Saved" note shows autosave.
 - Fields: priority, due date, labels, assignee.
-- Description with Write and Preview tabs (US-071), subtasks with progress, drag handles and checkboxes (US-060 to US-062), tabs for Comments and Activity (US-078 to US-081).
+- Description with Write and Preview tabs (#190), subtasks with progress, drag handles and checkboxes (#179 to #181), tabs for Comments and Activity (#197 to #200).
 
 ## Open points
 
-- **Contrast:** Muted (`#646B82`) is roughly 3.7:1 on the base color, below WCAG AA for small text (US-091). Use Secondary for anything essential, such as "No due date", and verify all pairs with a contrast checker.
-- **Conflict state:** a banner in the panel when someone else changed the task (US-032) is not designed yet.
+- **Contrast:** Muted (`#646B82`) is roughly 3.7:1 on the base color, below WCAG AA for small text (#210). Use Secondary for anything essential, such as "No due date", and verify all pairs with a contrast checker.
+- **Conflict state:** a banner in the panel when someone else changed the task (#151) is not designed yet.
 - **Icons:** the wireframes use text placeholders. PrimeIcons is the obvious choice.
 - **Typeface:** Inter is assumed. Confirm it and self-host it.
-- **Light theme:** designed in M7 (US-092).
+- **Light theme:** designed in M7 (#211).
 - **Linked tasks:** not designed (I16).

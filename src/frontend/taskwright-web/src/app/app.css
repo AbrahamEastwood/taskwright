@@ -1,0 +1,60 @@
+.shell {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 2rem 1rem;
+}
+
+.hero {
+  width: min(36rem, 100%);
+  padding: 2rem;
+  border-radius: 0.75rem;
+  background: #12151f;
+  border: 1px solid #272c3d;
+}
+
+.eyebrow {
+  margin: 0 0 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #7fb0ff;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+h1 {
+  margin: 0;
+  font-size: 2.25rem;
+  line-height: 1.15;
+  color: #e8eaf2;
+}
+
+.subtitle {
+  margin: 0.75rem 0 1.5rem;
+  color: #9aa1b8;
+  line-height: 1.5;
+}
+
+.toggle-btn {
+  padding: 0.5rem 1rem;
+  border: 1px solid #4f8cff;
+  border-radius: 0.5rem;
+  background: #1e2a4a;
+  color: #e8eaf2;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.toggle-btn:focus-visible {
+  outline: 2px solid #7fb0ff;
+  outline-offset: 2px;
+}
+
+.highlights {
+  margin: 1.25rem 0 0;
+  padding-left: 1.25rem;
+  color: #e8eaf2;
+  display: grid;
+  gap: 0.5rem;
+}
