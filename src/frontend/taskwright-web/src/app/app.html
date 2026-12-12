@@ -1,0 +1,27 @@
+<main class="shell">
+  <section class="hero" aria-labelledby="app-title">
+    <p class="eyebrow">Foundation</p>
+    <h1 id="app-title">{{ title() }}</h1>
+    <p class="subtitle">Open-source task manager workspace ready for feature slices.</p>
+
+    <button
+      type="button"
+      class="toggle-btn"
+      [attr.aria-expanded]="showHighlights()"
+      aria-controls="workspace-highlights"
+      (click)="toggleHighlights()"
+    >
+      {{ showHighlights() ? 'Hide' : 'Show' }} workspace setup
+    </button>
+
+    @if (showHighlights()) {
+      <ul id="workspace-highlights" class="highlights">
+        @for (item of highlights(); track item) {
+          <li>{{ item }}</li>
+        }
+      </ul>
+    }
+  </section>
+
+  <router-outlet />
+</main>
