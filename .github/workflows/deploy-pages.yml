@@ -37,7 +37,7 @@ jobs:
       - run: npx ng build --configuration production --base-href /taskwright/
       # Check the exact output folder of your Angular version after the first build.
       - run: cp dist/taskwright-web/browser/index.html dist/taskwright-web/browser/404.html
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: src/frontend/taskwright-web/dist/taskwright-web/browser
 
