@@ -5,6 +5,8 @@
   <ItemGroup>
     <!-- Add <PackageVersion Include="..." Version="..." /> entries here as NuGet packages are introduced. -->
     <PackageVersion Include="Microsoft.AspNetCore.Mvc.Testing" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.ApiDescription.Server" Version="11.0.1" />
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
     <PackageVersion Include="Npgsql" Version="11.0.0" />
     <PackageVersion Include="Testcontainers.PostgreSql" Version="4.17.0" />

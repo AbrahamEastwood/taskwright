@@ -15,6 +15,7 @@ This guide is agent-independent: it works with GitHub Copilot, Google Antigravit
 ## 2. Run the project
 
 - **Development:** `dotnet run --project src/backend/Taskwright.AppHost` starts PostgreSQL, the migration runner, the API and the Angular dev server, and opens the Aspire dashboard.
+- **OpenAPI document:** in `Development`, the API serves the OpenAPI JSON at `GET /openapi/v1.json`; `dotnet build` also emits it to `artifacts/openapi/openapi.json`.
 - **Like a self-hoster:** copy `.env.example` to `.env`, then `docker compose up`.
 - **Tests:** see `CONTRIBUTING.md`.
 

@@ -2,11 +2,17 @@ using Taskwright.ServiceDefaults;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddTaskwrightServiceDefaults();
+builder.Services.AddOpenApi();
 
 var app = builder.Build();
 
+if (app.Environment.IsDevelopment())
+{
+    app.MapOpenApi().AllowAnonymous();
+}
+
 app.MapTaskwrightHealthEndpoints();
-app.MapGet("/", () => "Hello World!");
+app.MapGet("/", () => "Hello World!").ExcludeFromDescription();
 
 app.Run();
 
