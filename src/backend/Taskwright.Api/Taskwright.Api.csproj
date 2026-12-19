@@ -3,6 +3,7 @@
   <ItemGroup>
     <ProjectReference Include="..\Taskwright.Application\Taskwright.Application.csproj" />
     <ProjectReference Include="..\Taskwright.Infrastructure\Taskwright.Infrastructure.csproj" />
+    <ProjectReference Include="..\Taskwright.ServiceDefaults\Taskwright.ServiceDefaults.csproj" />
   </ItemGroup>
 
 </Project>
